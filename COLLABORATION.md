@@ -18,3 +18,10 @@ Entries summarize project decisions. The [text transcript](TRANSCRIPT.txt) prese
 - **Open decisions.** Assessment planning and public submission each await explicit user authorization. The final README will need verified CLI run instructions.
 - **Independent verification.** The fresh reviewer passed the transcript and log, privacy and links, workflow rules, and local Git setup. The [review report](evidence/setup-review.md) identifies the exact snapshots and the limits of the checks. The author compared the transcript directly with the chat record and checked the remote separately. The review report and later chat messages were appended after the reviewer checked the earlier snapshot.
 - **Final self-check.** The 20 recorded speaker entries match the source dialogue through the pre-commit update, after the declared redactions and formatting. The saved reviewer response matches its source. A path scan initially flagged an API route in the supplied log examples. The corrected scan and the final documentation link check passed, and the brief retained its original bytes.
+
+## 2026-12-11 · Setup push and chat evidence
+
+- **User decision.** After reviewing the setup, the user authorized pushing it to `master`, verifying the result, and saving the chat as assessment evidence.
+- **Push verification.** The local setup commit was `ac5a3a1dcc64b0b561e5001d648639d06cc43319`. After the push, `git ls-remote --exit-code origin refs/heads/master` returned the same full hash. Local `master` tracks `origin/master`.
+- **Transcript checkpoint.** Exchange 4 now includes the staged-file reviewer's closing response and the assistant's final reply. Exchange 5 records the push authorization and follow-up. The previously committed transcript is preserved byte-for-byte as its prefix.
+- **Independent verification.** The [reviewer](evidence/push-review.md) checked the Git refs, transcript prefix and new entries, privacy, and scope. All local criteria passed. The review and the following progress message were then appended to the transcript.

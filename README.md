@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-The project is in setup. The user approved the transcript format and collaboration workflow, and authorized preparation of the first local commit. Assessment planning and publication await separate approval.
+The user accepted the setup and authorized pushing it and its chat evidence to `master`. GitHub confirmed the setup commit `ac5a3a1`. Assessment planning and public submission await separate approval.
 
 | File or directory | Purpose |
 | --- | --- |
