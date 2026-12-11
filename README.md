@@ -2,7 +2,9 @@
 
 ## Current checkpoint
 
-The user accepted the setup and authorized pushing it and its chat evidence to `master`. GitHub confirmed the setup commit `ac5a3a1`. Assessment planning and public submission await separate approval.
+The user approved the [acceptance matrix](work/acceptance-matrix.md) on 2026-12-11. The matrix step is closed. It accounts for all 45 supplied lines and defines 51 numbered test families and obligations. The [author checks and independent review](evidence/expanded-matrix-verification.md) record the corrections and the final pass on all four review criteria.
+
+The next proposed step is independent creation, review and freezing of synthetic test data and expected results before implementation. That step awaits separate approval.
 
 | File or directory | Purpose |
 | --- | --- |

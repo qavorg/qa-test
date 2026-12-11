@@ -229,3 +229,283 @@ I compared the committed transcript with the working copy byte-for-byte. All 22,
 
 [Assistant (progress)]
 The independent reviewer confirmed that the earlier transcript is byte-for-byte intact and the five new messages appear in order. I’ll include that review in the evidence commit, then check its exact hash on GitHub.
+
+[Assistant]
+Pushed the approved setup and chat evidence to `master`. I verified directly with GitHub that remote `master` and local `master` both point to commit `0324af4`. The working tree is clean. [Verified commit](https://github.com/qavorg/qa-test/commit/0324af4b8b1a66c65b5bb7c7fbad3fbb5dbcc17d)
+
+The saved transcript runs from your first setup request through the pre-push update. An independent reviewer confirmed that the earlier history was preserved byte-for-byte. The final verification and this reply fall after the saved cutoff and will be included at the next checkpoint. [Chat transcript](https://github.com/qavorg/qa-test/blob/0324af4b8b1a66c65b5bb7c7fbad3fbb5dbcc17d/TRANSCRIPT.txt) · [Verification record](https://github.com/qavorg/qa-test/blob/0324af4b8b1a66c65b5bb7c7fbad3fbb5dbcc17d/evidence/push-review.md)
+
+=== Exchange 6 ===
+
+[User]
+ok project setup is prepared and verified, check setup and instructions
+
+we are starting working on assesment now, read the brief, check requirements and let me know how you understand this task, define risks and challenges and prepare analisys so i can check we are both on that same page, dont start implementation yet
+
+[Assistant (progress)]
+I’ll check the setup and checkpoint, then read the brief and outline what it requires, where it leaves room for interpretation, and which decisions we need before implementation.
+
+[Assistant (progress)]
+The brief contains 33 web log lines, including one malformed entry, and 12 authentication lines. Two source IPs appear in both logs. One detail matters for the analysis: SSH explicitly records an accepted password, while the web log records only an HTTP 200 on `/login`. I’ll check that the proposed findings preserve that distinction.
+
+[Independent reviewer (final response)]
+I reviewed “Opening assessment planning” in `COLLABORATION.md` at SHA-256 `1C931575A160A78D8BC9CD1722A0CDBF66DCE67AE1AD8FFC88B419FC29B06A44`. Row numbers below start at the first record in each sample.
+
+| Criterion | Method and expected result | Actual result | Verdict |
+|---|---|---|---|
+| 1. Requirements coverage | Compared the interpretation with the brief’s task, AI, production, and submission sections. Expected every explicit obligation to appear. | The plan covers one or more input files, both formats, configurable detection, relevant cross-file correlation, actionable findings, quality engineering, AI use and conversation history, continuous high-volume considerations, and a public GitHub repository with the solution and README run instructions. | pass |
+| 2. Sample evidence | Counted both samples, matched source and displayed time, and traced each proposed detection and control. Expected the cited observations to be reproducible. | I counted 33 web rows, including malformed row 26, and 12 auth rows. Web 3–7 match auth 1–5 second by second. Four failures precede a web 200 and an explicit SSH password acceptance. Web 9–11 match auth 6–8 across three invalid usernames, followed by the traversal indicator at web 12. SQL indicators appear at web 14 and 16, distinct-path requests at 18–24, repeated API requests ending in 429 at 28–32, and the privileged sensitive-file command at auth 9. Web 1 and 15 and auth 10–11 support the proposed controls. | pass |
+| 3. Requirements, assumptions, and proposals | Checked each suggested behavior against the brief. Expected proposed choices and uncertain inferences to be identified. | The plan identifies the year and UTC alignment as an assumption, leaves auth-only handling open, and treats output fields, follow-up advice, thresholds, malformed-line handling, and test cases as proposals. It preserves the uncertainty about what the web 200 establishes. | pass |
+| 4. Approval boundary | Compared the named next step with the project instructions. Expected one bounded deliverable, observable criteria, and an independent check after approval. | The proposal names `work/acceptance-matrix.md`, specifies requirement-to-check mappings and sample evidence, and calls for an author check followed by a fresh read-only review. User approval remains pending. | pass |
+
+One parsing risk deserves explicit coverage in the proposed matrix. Web rows 14 and 16 contain literal spaces inside the quoted request target. A parser that stops at the first space can discard the SQL indicators the plan expects to detect. An observable check would require both indicators to survive parsing while the apostrophe at web row 15 remains a negative control.
+
+[Assistant]
+My understanding is that the assessment asks us to deliver **a working security-log CLI and evidence that its findings are trustworthy**. The CLI must accept one or more files, parse both supplied formats, apply configurable detection rules, correlate related events across files, and give an analyst enough information to investigate. The evaluator also wants to see how we tested it, how the design would handle continuous high-volume input, and how we collaborated with AI. The final submission is a public GitHub repository with the solution, README run instructions, and our conversation transcript.
+
+I checked the setup and project instructions. The brief matches its verified setup hash, and the working tree was clean at `0324af4` when this step began. This step stayed within planning.
+
+### What the sample tells us
+
+| Evidence | What I would expect the tool to tell an analyst |
+|---|---|
+| `10.0.0.50` produces four `/login` responses with status 401, then a 200. In the same displayed seconds, SSH records four failed passwords for `admin`, then an accepted password. | Show both sequences together and point to the contributing lines. Ask the analyst to verify whether the accepted SSH login was authorized. The web application’s login outcome remains unknown from HTTP 200 alone. |
+| `203.0.113.5` receives three 403 responses on admin paths while SSH records attempts against three invalid usernames. A traversal-looking request follows. | Flag possible probing across services. Show the common source, timing, paths, and usernames so the analyst can judge the connection. |
+| Other entries include suspicious search queries, rapid requests to distinct paths, repeated API calls ending in 429, and privileged access to a sensitive file. | These are candidate detections. Ordinary traffic provides equally important test cases. For example, searching for `O'Brien` should pass without an injection alert. |
+
+### Risks and decisions
+
+- **Time and correlation.** Auth timestamps omit the year and timezone. I propose using the web sample’s **2025 UTC** clock for the supplied examples. That assumption determines whether the two timelines align. We should make it explicit and decide separately how an auth-only run handles missing time context.
+- **Parsing and false positives.** Both suspicious search targets contain literal spaces. Splitting the request at the first space would lose the evidence, while flagging every apostrophe would catch the benign search. The malformed web line also sits before valid records. I propose reporting its location and continuing.
+- **Rule behavior.** The brief leaves thresholds, time windows, and alert grouping open. We should test just below and exactly at a threshold, show that changing configuration changes the result, and verify that reversing the input file order preserves the finding. Several requests share a timestamp, so counting them correctly matters.
+- **Production scope.** I read the required executable as a file-processing CLI. For continuous use, I would explain how it reads incrementally, bounds the history retained for correlation, and handles late events or rotated logs. The brief gives no throughput target. Any performance figure we report should come from a measurement.
+
+A fresh reviewer independently checked the interpretation against the brief, reproduced both correlations, and passed all four planning criteria. The analysis is recorded in `COLLABORATION.md` and the review in `evidence/planning-review.md`.
+
+**Proposed next step for approval:** prepare `work/acceptance-matrix.md`. It will map each requirement to an observable pass condition and identify the sample evidence, expected findings, benign controls, and open assumptions. I’ll self-check it against the brief, then have a fresh reviewer independently verify it. **Does that next step match your intent, including the 2025 UTC assumption for the supplied examples?**
+
+=== Exchange 7 ===
+
+[User]
+ok, i reviewed your analysis and i think we are on the same page, i agree with the 2025 UTC for the provided examples, but we should avoid hardcoding it because in real production environment we can receive logs from different years, or time zones etc so we need consider how to make this configurable and how the tool should behave when timestamp is missing
+
+also i want to have more detailed analysis of all provided logs, includint exact counts, suspicious activities and normal ones
+
+also we need to verify scenarios where is only one file provided, missed timestamp or invalid input
+
+lets prepare acc matrix in separate file, follow our verification workflow
+
+[Assistant (progress)]
+I’ll build the acceptance matrix from the supplied log lines, with exact counts and expected results for both combined and single-file runs. I’ll cover configurable time handling, missing timestamps, and invalid input, then have a fresh reviewer check the matrix against the brief.
+
+[Assistant (question)]
+When an event is recognizable but its time is missing, invalid, or ambiguous after applying the source’s configured year and timezone, which behavior should the matrix expect?
+- Keep the event, report its file and line, run rules that do not need time, and exclude it from time windows and correlation (recommended).
+- Skip the event with a file-and-line diagnostic and continue processing.
+- Stop the run and report the timestamp error.
+
+[User (selected answer)]
+Keep the event, report its file and line, run rules that do not need time, and exclude it from time windows and correlation (recommended).
+
+[Assistant (progress)]
+The count reconciles to 45 physical lines and 44 recognizable events. I’ll use your timestamp decision in the matrix: an event with unresolved time keeps its file and line and can still trigger a content rule. I’ll include a test where that same event is ineligible for a timed finding.
+
+[Assistant (progress)]
+The matrix now has 29 acceptance cases. With the proposed rule settings, the samples should produce seven web findings, three auth findings, and two cross-file findings. My self-check reconciled those predictions with the source lines. The independent reviewer is checking the counts and whether the pass conditions are reproducible.
+
+[Independent reviewer (final response)]
+I independently reviewed `work/acceptance-matrix.md`, SHA-256 `6F4605072F755A9BB3FC02F4668C1173F05219A022CCF945469E71AE87B2B0FE`. The sample counts and predicted findings pass. Two test-specification details need revision.
+
+| Criterion | Method and expected result | Actual result | Verdict |
+| --- | --- | --- | --- |
+| 1. Requirement coverage | Traced each explicit brief requirement and the confirmed clock policy to a matrix entry. | I1–I4, P1, D1–D3, O1–O2, T1–T8 and Q1–S2 cover input, parsing, configurable detection, actionable output, correlation, quality, operating context, AI history and public submission. The confirmed unresolved-time policy is stated accurately. | pass |
+| 2. Sample inventory and findings | Parsed both brief code blocks independently, counted physical rows and fields, then grouped matching events by source and inclusive time window. Expected the inventory and §2 evidence to reconcile. | Web has 33 lines, 32 events, 14 IPs, 21 GETs and 11 POSTs. All seven status counts agree. Auth has 12 events, comprising seven failures, two acceptances, one closure and two sudo records. Both shared IPs match. I reproduced all seven web findings, three auth findings and two joins with the listed evidence. The 45 rows partition into 32 finding-evidence rows, 11 routine controls, one context row and one malformed row. | pass |
+| 3. Observable acceptance conditions | Traced single-file, configuration, invalid-input and unresolved-time cases. Expected a case that detects accidental inclusion of an unresolved event in cross-file evidence. | I2–I3, D1–D3 and E1–E6 have observable outcomes. T5 removes a prerequisite for a join. It leaves one distinct regression unchecked. An implementation could attach an unresolved W12 to X-PROBE using only its IP and still pass these cases. | fail |
+| 4. Decision status, reproducibility and scope | Checked which choices the user confirmed, whether material fixtures have an independent expected result, and which claims require later execution. | Confirmed choices and proposed settings are distinguished. Runtime, scale and publication evidence are correctly pending. T7 leaves its regional zone, repeated local time, authoritative offset and exact expected UTC instant unspecified. | fail |
+
+For criterion 3, add a full-sample variant with only W12’s timestamp removed. Expect a time diagnostic at W12, its standalone traversal finding, and an X-PROBE finding supported by W9–W11 and A6–A8. W12 must be absent from the join. The total stays at 12 findings, so the check must inspect evidence membership.
+
+For criterion 4, give T7 a concrete repeated hour and an exact UTC oracle. For example, `2025-11-02 01:30` in `America/New_York` is ambiguous without an offset. With authoritative offset `-05:00`, expect `2025-11-02 06:30 UTC`. A-SUDO should still match in both runs.
+
+CLI execution, high-volume behavior and publication remain **unverified** under this read-only matrix review.
+
+[Assistant (progress)]
+The reviewer reproduced all 12 predicted findings and found a gap that a count-only check would miss. If W12 loses its timestamp, its standalone traversal finding should survive, but the cross-file finding must omit W12 from its evidence. I’ll add that check and give the daylight-saving case an exact UTC result, then return the revised matrix for review.
+
+[Independent reviewer (recheck)]
+**All four criteria pass** for `work/acceptance-matrix.md`, SHA-256 `FEB9873270A12089B810A79AC28875D17459606B3E2C49EA61F8DC5D90A55410`.
+
+| Criterion | Independent check and result | Verdict |
+| --- | --- | --- |
+| 1. Requirement coverage | Traced the revised cases to the confirmed clock policy. The matrix retains coverage of every explicit brief requirement. | pass |
+| 2. Sample inventory and findings | The baseline counts agree with the independent recount of 45 physical lines, 44 recognizable events, one malformed row, 11 routine controls and one context row. The predicted findings remain seven web, three auth and two cross-file. | pass |
+| 3. Observable acceptance conditions | For T9, removed only W12’s time and regrouped the resolved events by source. X-PROBE retains exactly W9–W11 and A6–A8, spanning two seconds. W12 still supports one standalone W-TRAVERSAL finding and contributes to no timed or cross-file finding. All 12 findings survive. W12 and W26 have distinct diagnostics. | pass |
+| 4. Decision status, reproducibility and scope | Checked T7 with the `America/New_York` time-zone database. On November 2, 2025, both 05:30 UTC and 06:30 UTC map to 01:30 local. The supplied offset `-05:00` selects 06:30 UTC. A-SUDO matches once in either run. I counted **26 numbered CLI and data-quality scenarios**, plus four quality and submission checks, for **30 numbered checks**. Proposed settings, confirmed decisions and pending execution remain distinguishable. | pass |
+
+Both previous findings are resolved. CLI behavior, load measurements, clean-checkout reproduction and public access remain **unverified**. This read-only review verified the specification and its expected results.
+
+[Assistant]
+The acceptance matrix is ready in `work/acceptance-matrix.md`. It accounts for every supplied log line and defines **26 CLI and data-quality scenarios plus four quality and submission checks**. A fresh independent reviewer passed all four review criteria after two corrections.
+
+| Sample | Physical lines | Recognizable events | Finding evidence | Routine controls | Context only | Malformed |
+|---|---:|---:|---:|---:|---:|---:|
+| Web | 33 | 32 | 23 | 9 | 0 | 1 |
+| Auth | 12 | 12 | 9 | 2 | 1 | 0 |
+| **Total** | **45** | **44** | **32** | **11** | **1** | **1** |
+
+Under the proposed rule settings, a **web-only run should produce seven findings**, an **auth-only run three**, and a **combined run twelve**, including two cross-file findings. The matrix lists the exact supporting lines for each finding and explains why controls such as the `O'Brien` search and the deployment service restart should produce zero alerts.
+
+The timestamp cases use **2025 UTC only for the supplied examples**. They exercise different source years and zones, year rollover, and missing, invalid, or ambiguous times. One case checks a subtle consequence of your decision: when web line 12 loses its timestamp, its standalone traversal finding survives, but the cross-file finding must omit that line. The total stays at twelve, so the test inspects the evidence attached to the finding. The reviewer also verified the exact UTC result for a repeated daylight-saving hour.
+
+The author check and both independent review rounds are recorded in `evidence/`. **The specification and its expected results are verified.** CLI execution, load measurements, and publication checks remain pending.
+
+The decisions awaiting your review are the **test thresholds and grouping in §2** and the **invalid-input outcomes in §3**, particularly how a run reports partial results when one input file is unreadable.
+
+=== Exchange 8 ===
+
+[User]
+ok, i reviewed the acceptance matrix and verification reports, i agree with the proposed detection settings for our test scenarios and the invalid input behavior, but we should not consider these thresholds as validated production settings\
+\
+i have a few additional concerns before we finalize the matrix:\
+\- how do we handle overlapping detection windows and avoid flooding the analyst with duplicate alerts?\
+\- how should we handle events that are not ordered chronologically in a file?\
+\- how can we make sure our solution works with different data and is not designed only around the examples provided in the assessment?\
+i would like to extend our test coverage with independent synthetic data, boundary cases for all threshold based rules, false positives and false negatives.\
+\
+cross-file correlation is also an important part of the assessment, so let's make sure we cover more complex scenarios, including multiple files, unrelated events with similar timestamps or source IPs, multiple incidents and overlapping correlation windows\
+\
+i think it could be good to have a separate QA subagent prepare additional test data and expected results based on our requirements, independently of the future implementation\
+\
+what do you think about this? please review these points and suggest what we should add to the acceptance matrix now and what we should cover later during test design\
+\
+don't start implementation yet.
+
+[Assistant (progress)]
+I’ll review the matrix against those scenarios and identify which behaviors need an agreed pass condition now, which datasets belong in test design, and how an independent QA author could define expected results before implementation.
+
+[Independent reviewer (final response)]
+I verified both supplied SHA-256 hashes, traced the coverage claims to the matrix, and checked the proposed sequence against the one-step approval workflow.
+
+| Criterion | Verdict | Expected and observed |
+| --- | --- | --- |
+| Baseline gaps and rule coverage | Pass | The review accurately identifies the existing checks. Its proposals cover all six count-based rules, three content rules and two joins, with positive cases, near misses and count or time boundaries where applicable. |
+| Overlap, ordering and joins | Fail | The local burst and shuffle expectations are checkable. One join case still has two plausible outputs. If the same pair qualifies at seconds 0–3 and again at 5–8, combining its supporting rows produces an eight-second span. Specify whether the single relationship lists both qualifying windows separately or cites one deterministically selected window. This also makes evidence membership checkable after shuffling. |
+| Independent QA and approval scope | Pass with one sequencing correction | The proposal separates synthetic expectations from production calibration and requests approval only for the matrix revision. It calls for freezing expectations before CLI execution. To capture the user’s proposed sequence, explicitly place independent fixture authorship and review **before implementation begins**, as a separately approved step. |
+
+I reviewed the recommendations only. Runtime behavior and production threshold accuracy remain unverified.
+
+[Assistant (progress)]
+The reviewer found one ambiguity in the proposed correlation rule. The same pair of local findings can qualify twice even when the combined evidence spans more than five seconds. I’ll make the recommendation explicit: show one relationship, with each qualifying window and its evidence listed separately.
+
+[Independent reviewer (recheck)]
+**Pass on all three review criteria.** I verified both file hashes and rechecked the corrected proposal.
+
+1. **Rule coverage — pass.** The proposed checks cover all 11 rules and distinguish existing sample coverage from additional boundary and near-miss cases.
+2. **Overlap, ordering and joins — pass.** One qualifying pair produces one relationship. Its distinct maximal evidence sets each satisfy the five-second bound and retain the same membership after input reordering.
+3. **Independent QA and approval scope — pass.** Only the matrix revision awaits approval now. Fixture authorship requires separate approval after matrix acceptance, followed by independent review and frozen expectations before implementation begins.
+
+Both earlier findings are resolved. CLI behavior and production threshold accuracy remain unverified.
+
+[Assistant]
+I agree with using a separate QA subagent. I’d first define what counts as one finding and one cross-file relationship, then have the QA author prepare data and expected results **before implementation begins**. Otherwise, two people could read the same logs, count different alerts, and both reasonably claim to satisfy the matrix.
+
+I’ve recorded your acceptance of the detection settings for assessment tests and of the invalid-input behavior. **Production thresholds still require calibration against representative traffic.**
+
+### What I’d add to the matrix now
+
+| Area | Proposed acceptance behavior |
+|---|---|
+| **Overlapping detection windows** | For the same rule and grouping key, windows that share a threshold-contributing event produce one finding. Five login failures at seconds 0–4 produce one alert with five evidence lines. Four more at seconds 20–23 produce a second alert. Identical records on separate lines still count individually. |
+| **Out-of-order events** | For a finite-file run, shuffling lines, reversing file arguments, or splitting records across files must preserve the logical findings and their supporting events. Reported file and line references must point to the shuffled inputs. Same-second events count toward thresholds, but their timestamps alone cannot establish that a success followed a failure. |
+| **Boundaries and detection errors** | For all six count-based rules, test one below, exactly at, and one above the threshold. Independently test just inside, exactly on, and just outside each time limit, including both cross-file rules. For all 11 rules, include an expected match and a close negative. For example, five API requests with a 429 exercise a different condition from five otherwise identical requests without one. |
+| **Complex correlation** | Use at least two web and two auth files with interleaved incidents. Assert the **exact pairs and supporting events**. Two matching sources active at the same second should produce their two valid pairs. Other controls should cover the same IP outside the window, incompatible event types at the same IP and time, and an absent or unresolved counterpart. |
+| **Overlapping correlations** | Report one relationship per correlation rule and qualifying pair of local findings. If the same pair qualifies at seconds 0–3 and again at 5–8, show one relationship with two evidence windows. Combining those rows into an eight-second window would misstate the evidence. If one web finding has two independently qualifying auth counterparts, preserve both relationships. |
+
+### What I’d leave to test design
+
+After matrix acceptance, a **fresh QA author** should create small, hand-checkable boundary cases and a composite four-file dataset using new sources, accounts, dates, offsets, and traffic sequences. Each fixture should come with its configuration and a manifest of expected findings, supporting and excluded events, diagnostics, and run outcome. A **different reviewer** should trace those expectations back to the logs and check for both missed and unexpected matches. Freeze the reviewed inputs and expectations before coding.
+
+That gives us a practical test for overfitting. Changing source identities consistently, shifting all times equally, or repartitioning files should preserve the expected relationships wherever the rule predicates still hold. A discrepancy exposes a detection defect. Benign traffic that genuinely meets a heuristic raises a separate question about its production usefulness.
+
+The coverage proposal is recorded in `COLLABORATION.md`. A fresh reviewer passed all three review criteria after we clarified overlapping correlation evidence and the QA handoff. The review is in `evidence/coverage-proposal-review.md`.
+
+**Do you approve revising `work/acceptance-matrix.md` with these behaviors?** The independent fixture pack would be the following test-design step.
+
+=== Exchange 9 ===
+
+[User]
+ok, i agree with your proposal, especially preparing independent test data and expected results before implementation\
+\
+one more thing regarding overlapping detection windows and correlation, i want to be sure that aggregating multiple events into one finding doesn't cause us to miss a valid correlation within a smaller time window, we should also consider how long-running sequences could affect memory usage in a continuous processing scenario\
+\
+i approve updating the acceptance matrix with the proposed behaviors, pls follow our verification workflow\
+
+[Assistant (progress)]
+I’ll update the matrix with the approved behaviors and add a case where a valid five-second correlation sits inside a longer finding. I’ll also define what the continuous-processing memory check should measure, then have a fresh QA reviewer verify the revision.
+
+[Assistant (progress)]
+The matrix now includes both sides of the correlation risk. One case requires a five-second match inside a 20-second finding. Another has two findings whose time ranges touch but never contain enough evidence for a join. I’ll check the exact supporting rows for both before handing the revision to the reviewer.
+
+[Independent reviewer (final response)]
+**Independent read-only review of `work/acceptance-matrix.md`**  
+SHA-256 `8E9D54BF2B6053B74CE622466A92C23469862D42AB13757917BA7B76E93A2199`
+
+| Criterion | Verdict | Expected and observed |
+| --- | --- | --- |
+| 1. Baseline, boundaries and negatives | **Fail — join count coverage** | I recounted the brief. Its 45 lines yield 44 recognizable events and one malformed line at W26. The test settings predict 7 web, 3 auth and 2 cross-file findings. B1–B6 cover local count and time boundaries, and B8 covers all three content rules. B7 varies elapsed time while keeping both sides exactly at threshold. It leaves the one-below and one-above count cases inside the shared interval untested for each side of both joins. |
+| 2. Aggregation, order and cross-file evidence | **Pass** | I traced the grouping keys and enumerated inclusive five-second intervals using physical occurrences and distinct usernames where required. C3 has one interior set at 8–13 and none after the shift. C4 has one pair with two twelve-row sets at 0–5 and 1–6, covering fourteen distinct rows. C5 has no qualifying interval. C6 has two pairs with nine rows each at 6–11 and 36–41. Both traversal rows fall outside. C1–C2 specify exact four-file relationships and separate eligible counterparts. G3 verifies membership and physical references after reordering. Including C4 in G3 would exercise reordering on a pair with multiple maximal windows. |
+| 3. Long-running memory and correctness | **Pass** | I traced Q4–Q5 against a single continuously active key. Extending duration at fixed load tests for retained history even when the open-finding count stays at one. Exact early, interior and late evidence, a predeclared budget and tolerance, live and peak memory, separate output and spill costs, and post-drain reclamation make the check measurable. Runtime results remain unverified. |
+| 4. Independent fixtures, case count and scope | **Pass** | I counted 51 uniquely identified acceptance cases and obligations in sections 3–4, including families with multiple runs. Q3 places independent authorship, separate review and frozen expectations before implementation. The fixture deliverable requires matrix acceptance and separate approval. |
+
+**Correction requested.** Extend B7 for each join by varying each side independently to one below, exactly at and one above its threshold **inside the common interval**. Keep the opposite side qualified. In the below-threshold variant, place the missing trigger just outside the common interval so both local findings still exist. Expect 0, 1 and 1 relationships, with exact evidence in both positive cases. For the auth side of X-PROBE, count distinct invalid usernames.
+
+[Assistant (progress)]
+The reviewer reproduced the interior matches and found a gap in the boundary tests. Both local findings can qualify even when one side has too few events inside their shared five-second window. I’ll add that check for each side of both correlation rules, then have the reviewer recheck it.
+
+[Independent reviewer (recheck)]
+**Independent review passed all four criteria.** I verified `work/acceptance-matrix.md` at SHA-256 `93373F2169DC50E4B789A0F71BB3A329ED97A111446C7A90541124E5104899FC`.
+
+| Criterion | Verdict | Verification |
+| --- | --- | --- |
+| Baseline and rule boundaries | Pass | The baseline remains 45 lines, 44 recognizable events, one malformed line and 12 predicted findings. I enumerated all twelve revised B7 variants. Both local findings survive every run. Varying either side yields 0, 1 and 1 relationships below, at and above threshold. Positive X-LOGIN sets contain 8 or 9 references. Positive X-PROBE sets contain 6 or 7, counting distinct invalid usernames on the auth side. The second-6 trigger completes only the local finding. |
+| Aggregation, order and cross-file evidence | Pass | C3–C6 retain their verified predictions. G3 now explicitly checks C4 under reversal, shuffling and file argument reordering. The expected result is one pair with two twelve-row sets at seconds 0–5 and 1–6. Fourteen distinct physical references must map back to their actual rows. |
+| Continuous processing and memory | Pass | Q4–Q5 specify fixed-load duration comparisons, in-policy late arrivals, exact evidence, predeclared memory limits, separate storage costs and post-drain reclamation. Runtime measurements await execution. |
+| Independent fixtures and scope | Pass | The matrix contains 51 named cases and obligations. Q3 requires separate authorization for fixture authorship, a different reviewer and frozen expected results before implementation. |
+
+The revision resolves the earlier B7 finding. User acceptance remains pending.
+
+[Assistant]
+Updated `work/acceptance-matrix.md`. It now contains **51 numbered test families and obligations**. A fresh QA reviewer passed all four review criteria after one correction.
+
+**Correlation within a long finding.** C3 requires a valid match inside a 20-second web finding. Four SSH failures pin the qualifying interval to seconds 8–13. The expected relationship contains exactly those four SSH records and the six web records inside that interval. C5 checks the opposite case: two findings touch in time, but their shared window contains too few events to correlate them. The reviewer also verified 12 boundary variants where both local findings exist and the join depends on how many events fall inside the common window.
+
+**Memory during continuous processing.** Q4–Q5 extend a continuously active sequence while holding event rate, active sources, and allowed lateness fixed. The checks require early, middle, and late correlations to retain their exact evidence while the resident working set stays within a declared budget. They also measure output and spill storage separately and check that expired state is reclaimed. Actual memory use remains unmeasured.
+
+The original sample still predicts **seven web findings, three auth findings, and two cross-file relationships**. The self-check, reviewer finding, correction, and final verdict are recorded in `evidence/expanded-matrix-verification.md`.
+
+The matrix is ready for your acceptance. **Do you approve the revised matrix and authorize the independent QA fixture pack as the next step?** That step produces synthetic logs and expected results, independently reviewed and frozen before implementation.
+
+=== Exchange 10 ===
+
+[User]
+ok i reviewed and approved updated matrix. lets close this step and prepare commit to review
+
+[Assistant (progress)]
+I’ll record your acceptance, reconcile the transcript through this checkpoint, and prepare a local commit for review. I’ll verify its contents against the approved matrix and leave the remote untouched.
+
+[Assistant (progress)]
+The staged matrix matches the approved SHA-256. I also matched all 23 user and assistant messages from assessment planning through your approval to the transcript in order. The staged changes cover nine files: the matrix, five evidence records, the README, decision log, and transcript.
+
+[Independent reviewer (packaging review)]
+**Independent packaging verdict: pass for local commit review.**
+
+| Criterion | Verdict | Expected and observed |
+| --- | --- | --- |
+| Staged scope | Pass | Enumerated the index against `0324af4`. Exactly the nine approved files are staged. The brief’s SHA-256 matches `HEAD`. |
+| Matrix identity and review | Pass | The staged matrix hashes to `93373F2169DC50E4B789A0F71BB3A329ED97A111446C7A90541124E5104899FC`. The independent recheck identifies that hash and records four passes after correction. |
+| Checkpoint and decision | Pass | `README.md` and the latest `COLLABORATION.md` entry record acceptance and closure. Fixture design awaits separate approval. |
+| Transcript continuity | Pass | The committed transcript is an exact byte prefix. The appended speaker sequence places the correction and recheck before the assistant’s result, then the user’s approval and local commit request. Exact reconciliation against the original chat remains unverified because the approved inputs contain only the transcript. |
+| Privacy and links | Pass | Targeted scans found no machine paths, email addresses or common credential signatures. Existing redactions are marked. All 21 relative Markdown links in the staged Markdown files resolve, including the recheck anchor. |
+| Whitespace preservation | Pass | `git diff --cached --check` reports two trailing-space findings at `TRANSCRIPT.txt:450` and `evidence/expanded-matrix-verification.md:18`. Both preserve the same two-space Markdown line break in the quoted reviewer response. |
+
+Verified nine-file package SHA-256 `FCBB99E53981575FA94467E7401C152AF926E2D2BA2D43472699A539B3EB4C99`.
