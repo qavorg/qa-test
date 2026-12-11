@@ -1,0 +1,4 @@
+# Keep the supplied brief, transcript and review evidence reproducible across checkouts.
+.gitattributes text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
