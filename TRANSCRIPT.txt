@@ -509,3 +509,226 @@ The staged matrix matches the approved SHA-256. I also matched all 23 user and a
 | Whitespace preservation | Pass | `git diff --cached --check` reports two trailing-space findings at `TRANSCRIPT.txt:450` and `evidence/expanded-matrix-verification.md:18`. Both preserve the same two-space Markdown line break in the quoted reviewer response. |
 
 Verified nine-file package SHA-256 `FCBB99E53981575FA94467E7401C152AF926E2D2BA2D43472699A539B3EB4C99`.
+
+[Assistant]
+Closed the acceptance-matrix step and created local commit **`30e97d2` — Record approved QA assessment acceptance matrix**.
+
+The independent packaging review passed all six checks. I verified that the committed matrix matches the version you approved. The working tree is clean, and `master` is one commit ahead of `origin/master`.
+
+Review the commit with `git show 30e97d2`. The independent fixture pack awaits separate approval.
+
+=== Exchange 11 ===
+
+[User]
+ok i reviewed commit, we can push it to master
+
+[Assistant (progress)]
+I’ll check that local `master` still points to the reviewed commit `30e97d2`, push it to `origin/master`, and verify the full commit hash on the remote.
+
+[Assistant]
+Pushed the reviewed commit to `master` and verified directly with GitHub that the remote branch points to [30e97d2](https://github.com/qavorg/qa-test/commit/30e97d28f80c1d1e74884fb0024ec7541002788d).
+
+The push authorization and verification are recorded locally in `COLLABORATION.md` and `TRANSCRIPT.txt`. Those updates are uncommitted.
+
+=== Exchange 12 ===
+
+[User]
+ok, we can move with next things, before implementation remains test data and technology stack, what can you propose? read our current decisions, instructions, acceptance matrix and assesment tast and let me know your proposals
+
+[Assistant (progress)]
+I’ll read the checkpoint, project instructions, decisions, acceptance matrix, and assessment brief, then use them to propose test data and a technology stack.
+
+[Assistant]
+I recommend **freezing a language-independent test pack as the next step** and choosing **Python, pytest, and SQLite** for the CLI. The matrix already defines what a correct result looks like. The most valuable work before implementation is to give a reviewer concrete log files and let them independently derive which physical rows belong in each finding. [Accepted matrix](work/acceptance-matrix.md) · [Decision log](COLLABORATION.md) · [Assessment brief](brief/qa-assessment.md)
+
+### Test data
+
+I propose one deliverable under `work/test-data/`, organized into three groups.
+
+| Group | Proposed contents | What it verifies |
+| --- | --- | --- |
+| Supplied baseline | Exact copies of the two log examples, preserving order, spaces, duplicate lines, and the malformed entry. Include the approved 2025 UTC clock setting for the auth sample. | The combined run should give **45 lines, 44 recognizable events, 7 web findings, 3 auth findings, 2 cross-file findings, and 1 separate malformed-line diagnostic**. Also check each file alone. |
+| Small independent cases | New dates, offsets, sources, and accounts. Change one condition per case, including counts just below, at, and above threshold, time-window endpoints, benign near-matches, unresolved timestamps, configuration changes, and invalid inputs. | A failure points to a specific decision. For example, four web failures and four SSH failures can each produce a local finding while still producing **zero** cross-file findings if too few fall inside the same five seconds. |
+| Multi-file and load cases | Two web and two auth files with interleaved incidents. Include shuffled and repartitioned versions, a valid match inside a long burst, and a pair with two valid evidence windows. For load tests, keep a reproducible workload recipe with known events near the beginning, middle, and end. | Reordering preserves the logical findings and each window’s exact membership. Later load runs can check those same properties while measuring memory, elapsed time, and temporary storage. |
+
+The expected-results file should use **stable occurrence IDs**. Two identical log lines get different IDs. Each ID maps to the actual file and line in each variant. The file should list expected local findings, cross-file pairs, the rows in each qualifying window, relevant exclusions, diagnostics, and run outcomes. That catches an implementation that returns the right count using the wrong evidence.
+
+**Acceptance for this step:** A fresh QA author prepares the data and expectations from the approved specification. A different fresh reviewer traces them back to the physical rows and checks coverage against the matrix. After corrections and recheck, we record hashes for the reviewed files. The load recipe also declares its workload, lateness allowance, memory budget, and tolerance before measurement. [Matrix verification obligations](work/acceptance-matrix.md#4-quality-evidence-operating-context-and-submission)
+
+### Technology stack
+
+| Choice | Why it fits this assessment |
+| --- | --- |
+| **Python 3.12 with `argparse`** | A straightforward CLI entry point and readable parsing and detection code. Use `datetime` and `zoneinfo` for source clocks, with a declared `tzdata` dependency for reproducible timezone tests. |
+| **TOML configuration** | Reviewers can change thresholds, enable or disable rules, and set source clocks without editing code. Keep the assessment settings in a versioned profile. |
+| **SQLite for temporary event and evidence storage** | Finite files may arrive in arbitrary order. SQLite gives us a practical way to read line by line, process resolved events in time order, and retrieve evidence for long findings. The load tests should measure both process memory and database size. |
+| **pytest, with text and JSON CLI output** | Run the actual CLI against the frozen files. Compare JSON evidence and diagnostics with the expected results, then check representative text reports for a clear reason and a concrete analyst follow-up. |
+
+The stack recommendation assumes the evaluator can install Python and the declared dependencies. The brief leaves the language open, and the clean-checkout README test will verify that setup. The first implementation target would be the file CLI. Any claim about continuous processing should identify the workload and execution path actually measured.
+
+**Approval requested now:** Author, independently review, and freeze `work/test-data/` against the accepted matrix. The stack is my recommendation for the subsequent implementation decision.
+
+=== Exchange 13 ===
+
+[User]
+regarding test cases, i accept your proposal, but lets keep load cases simple to avoid making this task too complex, especially since we have limited time for this assessment.
+
+i agree with python and pytest, but do we really need sqllite for this solution? if we are not planning to test very heavy loads, so memory solution maybe can be simpler to implement, maintain and test?
+
+i still want to do some basic performance measurements, but advanced performance optimization is not our main goal
+
+[Assistant (progress)]
+An in-memory Python CLI fits the assessment. I’d leave SQLite out, keep the exact correlation checks, and measure how runtime and peak memory grow with input size. I’ll start the approved fixture work and check how the simpler load plan affects the existing matrix.
+
+[Assistant (scope question)]
+The accepted matrix includes two advanced checks (Q4–Q5) for bounded memory, late events, and eviction. For this assessment, should they become design notes while we keep a small measured file benchmark? The functional fixture work can proceed either way.
+- Yes. Measure finite files and cover continuous processing in design notes.
+- Keep Q4–Q5 as executable checks alongside the basic benchmark.
+
+[Fixture author (performance)]
+Created `work/test-data/performance/materialize.py`, `oracle.json` and `README.md`. Reproduce both sizes from the repository root with:
+
+```text
+python work/test-data/performance/materialize.py work/test-data/performance/generated
+```
+
+Both sizes contain two planted episodes. The expected result is three local findings, one cross-file relationship and zero diagnostics. The 1,000-line case contains 989 routine events. The 10,000-line case contains 9,989.
+
+The author self-check generated both sizes twice and verified all four file hashes, every timestamp, routine counts, and exact file/line membership against the oracle. The README documents a later GNU time measurement of elapsed seconds and peak resident memory in KiB. Detector execution and independent fixture review remain pending.
+
+[Assistant (progress)]
+The supplied fixtures match all 45 original lines. I also regenerated the two benchmark sizes and checked their planted events. Both have the same four expected findings, so the later comparison can show how extra routine traffic affects elapsed time and peak memory.
+
+[Independent reviewer (performance)]
+Read-only performance review. Method: verified the three supplied SHA-256 values, generated both workload sizes in self-cleaning scratch space, independently parsed every physical line and reconstructed groups from event type, source, route, account and time. Compared to the oracle and matrix §2.
+- Artifact identity and volume — pass. All three source hashes and all four generated hashes matched. Expected = actual 500 + 500 and 5,000 + 5,000 ASCII/LF records, all recognizable with resolved timestamps. Both clocks started at 2024-06-08 08:00:00 UTC and advanced one second per row with the declared settings.
+- Local findings and paired membership — pass. At each size W51–W54 and A51–A54 share one source and span three seconds, giving W-LOGIN, A-LOGIN and one X-LOGIN with one eight-row maximal set. W497–W499 or W4997–W4999 alone qualify for W-ADMIN. Totals match: two web, one auth, one cross-file, zero diagnostics.
+- Negative controls — pass. The remaining 989 or 9,989 rows have only catalog successes or accepted keys for the 32 routine sources. No other rule or enrichment qualifies.
+- Measurement instructions and scope — pass by inspection. One foreground GNU/Linux CLI process, matched settings, wall seconds and peak RSS in KiB, separate outputs and oracle checks support the two-size finite-file exercise. Actual CLI performance remains unverified pending implementation. No missing fixture access or findings.
+
+[Independent reviewer (closing reply)]
+The performance fixture passed independent review at 1,000 and 10,000 events. All file hashes, timestamps, local findings, correlation memberships and routine-event counts matched the oracle. The measurement procedure supports later comparison of elapsed time and peak resident memory. Actual CLI performance remains unverified pending implementation.
+
+[Fixture author (functional)]
+Functional pack is ready for the separate reviewer. It contains 165 deterministic runs in work/test-data/oracle.jsonl, work/test-data/functional.py (materializer), rules.json, inspection.json, FUNCTIONAL.md, .gitattributes, baseline/{webserver.log,auth.log}, and composite/{web-a.log,web-b.log,auth-a.log,auth-b.log}. From the project root run `python -B work/test-data/functional.py --verify`, or stage any listed case with `--case C4-base --out scratch/c4` in a fresh directory. Reviewed run contracts use a logical configuration and categorical exit class, allowing the future CLI's chosen syntax. The unreadable-input cases require denied-read access for the test process on the staged file. No analyzer used. Additional independent author self-checks in progress.
+
+[Fixture author (functional self-check)]
+Author self-check passed. Independent of recipe construction, I compared the two baseline files to the fenced brief text byte-for-byte (UTF-8/LF with a terminal newline), checked baseline counts 45/44/10 local/2 cross and 13 uncited, checked C1/C3/C4/C5/C6/MIX group and window counts and the G3 membership invariants, and reparsed all 1,612 resolved timestamp occurrences across the 165 runs from their rendered text plus case clock, with zero discrepancies. `python -B work/test-data/functional.py --verify` passes. These are author checks, distinct from review.
+
+[Fixture author (closing reply)]
+Created 165 functional fixture runs under `work/test-data/`. The oracle records exact physical rows, findings, correlation windows, exclusions, diagnostics and run outcomes.
+
+Author checks passed. Both baseline files match the brief, the four-file and overlapping-window cases preserve their expected memberships, and all 1,612 resolved timestamps matched their rendered inputs and clock settings.
+
+Run `python -B work/test-data/functional.py --verify` from the project root. The unreadable-input cases require denied-read permissions for the analyzer process. Independent review remains pending.
+
+[Independent reviewer (snapshot change)]
+The inventory changed during the functional review. The current file hashes to 355844fab114b3002fd50d17a2e31342f6d033253451c2b03a2a288cb7094c02, with a different .gitattributes hash than the supplied snapshot. I am continuing against the current inventory, retaining this snapshot change in the report.
+
+[Independent reviewer (functional)]
+Functional review of current 15-file SHA-256 inventory 355844fab114b3002fd50d17a2e31342f6d033253451c2b03a2a288cb7094c02 is complete. Independently staged all 165 runs in temporary directories, reparsed physical text, resolved clock settings and enumerated the finite candidate windows and their memberships. Compared all keys, bounds, pairs, maximal sets, uncited IDs, diagnostics and file hashes to the frozen oracle. Across runs: 1,691 scanned physical occurrences, 329 locals, 67 pairs, 73 maximal windows; zero oracle discrepancies.
+1. Baseline, controls, diagnostics, clock and invalid run behavior — pass as a fixture. The two brief blocks match baseline bytes. I1 gives 45 lines, 44 recognized, W26 malformed and 7/3/2 findings. P1 independently matched both format summaries and all listed per-row fields. P2 gives 13/13 and zero findings. Normalized times match all cases, including both DST candidates and the authoritative offset in T7. E1–E6 label dispositions and implicated paths/settings correctly. E2/E3 denied-read outcomes remain runtime-unverified until the documented execution identity actually lacks read access.
+2. Boundary and negative families — pass. Independently checked B1–B6 physical counts, single mutations and spans, and B8 positives/controls with resolved and missing time. B7's 18 runs contain both expected locals. Both join rules have 1/1/0 at 4/5/6 seconds and 0/1/1 with either side below/at/above minimum. Below cases place the completing row at second 6. Positive maximal sets contain exactly 8/9 login or 6/7 probe rows for the count variants.
+3. Mapping, groups, pairs, windows — pass. Confirmed stable row identity, remapped file/line positions, alternate source mapping, +172800 s bounds and equal group/window membership under every G3 transform. C1 three pairs each cite all four files; C2 two-account case has distinct pairs; C3 one 10-row interior set/none outside; C4 one pair with two distinct 12-row sets; C5 no pair; C6 two nine-row sets excluding both traversal rows.
+4. Independent synthetic data and regeneration — pass. All 15 file hashes match the stated current inventory. The documented CLI generator check/list/stage work, every staged file and its oracle map/hash matched, and the composite's four physical files match the baseline C1 recipe. Independent sources, accounts, sampled routes and +05:30/−03:30 settings span the UTC leap-day boundary. MIX supplies seven uncited controls alongside four local findings and one enriched pair. The performance verdict previously sent remains valid. No missing fixture access or functional discrepancy. The CLI analyzer and measured resource behavior remain unverified. Note the historical inventory change sent earlier when recording the exact snapshot.
+
+[Independent reviewer (closing reply)]
+All four functional fixture criteria passed for inventory `355844fab114b3002fd50d17a2e31342f6d033253451c2b03a2a288cb7094c02`. Independent checks of all 165 staged cases found zero discrepancies across 1,691 scanned rows, 329 local findings, 67 cross-file pairs and 73 maximal windows.
+
+The earlier inventory changed during review. The verdict applies to the hash above. Actual analyzer behavior, access-denied execution and performance measurements remain unverified.
+
+[Assistant]
+**We can skip SQLite.** I recommend a Python CLI that keeps parsed events and their file/line references in memory, sorts by event time, and evaluates the rules across files. That handles shuffled inputs and preserves the evidence behind each finding. It also gives us a simpler implementation to exercise with pytest. The trade-off is that memory grows with input size.
+
+**The test data is ready for acceptance.** An independent reviewer checked all 165 functional cases against the physical log rows, including exact cross-file evidence, and found no discrepancies. [Functional fixtures](work/test-data/FUNCTIONAL.md) · [Verification record](evidence/test-data-verification.md)
+
+For performance, there is **one workload at two sizes: 1,000 and 10,000 lines**. Both contain the same four expected findings. Once the CLI exists, we’ll run it on each size, record elapsed time and peak process memory, and verify that it found the same evidence. Actual measurements are pending implementation. [Benchmark procedure](work/test-data/performance/README.md)
+
+I recommend treating the matrix’s advanced checks for continuous processing, **Q4–Q5**, as design notes. That keeps the measured exercise small while addressing the brief’s production context. The fixture pack and this scope change are ready for your approval before implementation.
+
+=== Exchange 14 ===
+
+[User]
+ok, before we close this stage, ask a fresh subagent to review our test data, expected results and scope against the original task. check if anything important is missing or if we are overengineering something
+
+i agree with the tech stack and keep performance tests simple, let know what the reviewer thinks
+
+[Assistant (progress)]
+I’ll ask a fresh reviewer to compare the fixtures, expected results, and simplified performance plan directly with the original brief, with particular attention to missing coverage and work that adds little value for the assessment.
+
+[Independent reviewer (scope against the original brief)]
+**Close the fixture-design stage.** I found no material error in the baseline expected findings and no blocker in the frozen test data. I would clarify the status of the continuous-processing criteria before implementation and use two small checks to close coverage gaps at the CLI boundary.
+
+| Criterion | Verdict | Independent observation |
+|---|---|---|
+| Input, parsing and configuration | **Pass for design** | Both baseline files match the brief’s log blocks byte for byte with LF endings. I counted 33 web rows and 12 auth rows. Only W26 is malformed. I2 and I3 expect seven web-only and three auth-only findings respectively. I4 splits a login sequence across files. D2 checks that raising a threshold removes one finding and disabling the SQL rule removes two. |
+| Detection, controls and correlation | **Pass for design** | W3–W7 show four HTTP 401s followed by a 200. A1–A5 show four failures followed by an explicit SSH acceptance at the same IP in the same interval. The second relationship links W9–W12 to A6–A8, which name three distinct invalid accounts. W14 and W16 contain the configured SQL clauses. W15’s ordinary apostrophe stays unflagged. W28–W32 contain five physical requests, including three identical rows and a final 429. These observations support the oracle’s seven web, three auth and two cross-file findings. D3 independently breaks time or source agreement and expects only the affected relationship to disappear. |
+| Actionable output | **Pass for design; CLI unverified** | O1 calls for source locations, an explanation and a specific investigation step. Its X-LOGIN expectation distinguishes the SSH acceptance from the HTTP 200. Its A9 expectation identifies the sudo actor and leaves the source IP unknown. At implementation review, check the presence of evidence, reason and follow-up across all findings. O1 closely inspects only three. |
+| Production and submission | **Pass for planned brief coverage; execution unverified** | I regenerated both workload byte streams in memory and matched all four hashes. At both sizes, lines 51–54 in each file carry the paired login triggers, with a separate three-row admin probe near the end. Those runs can measure elapsed time and peak memory for finite files. Continuous operation, the actual CLI, clean-checkout README commands, the approved transcript and public access remain unverified. |
+
+**Clarify now.** Q4 and Q5 in the matrix describe executable memory, lateness and eviction tests with pass criteria. The planned in-memory file CLI provides design discussion for those items. Record that distinction explicitly at closure so a reviewer neither rejects the CLI for missing a streaming service nor credits it with demonstrated bounded memory. The brief asks for consideration of continuous high-volume use and sets no throughput or memory target.
+
+**Two checks worth carrying into implementation.** Every positive data-bearing filename in the 165-run oracle starts with `web` or `auth`. Rerun I1 with neutral filenames, the documented format-selection mechanism and the auth clock attached to the renamed file. Expect the same findings with updated references. Also disable A-LOGIN on I1. Expect its local finding and X-LOGIN to disappear, with W-LOGIN and X-PROBE retained, for ten findings total. Existing D2 cases change rules that have no dependent relationship, so an implementation could pass them while ignoring a disabled prerequisite.
+
+**Keep the freeze.** The advanced cases for overlapping evidence windows, per-line clock offsets and long-lived sources go beyond the brief’s explicit examples. Preserve the agreed cases as regression evidence and stop expanding them. The next meaningful evidence comes from running the CLI and reading its output as an analyst.
+
+I verified every file against the 15-file inventory at SHA-256 `355844fab114b3002fd50d17a2e31342f6d033253451c2b03a2a288cb7094c02`. The brief and matrix matched their supplied hashes, and the fixture verifier reproduced all 165 functional entries. This was a read-only review.
+
+[Assistant]
+**The fresh reviewer recommends closing the test-data stage.** They found no blocking omission and confirmed that the supplied logs support the expected **7 web findings, 3 auth findings, and 2 cross-file findings**. Their judgment was that the 165 cases already cover the brief well. The overlapping-window and clock edge cases are worth keeping, but further expansion would add little before there is a CLI to run. [Full review](evidence/test-data-scope-review.md)
+
+The reviewer identified **two small checks for implementation**. Both reuse the supplied logs:
+
+- **Rename both files to neutral names.** With the same formats and auth clock, the CLI should still report all 12 findings and cite the new filenames. Every populated fixture currently has `web` or `auth` in its filename, so a parser that accidentally relies on naming could pass.
+- **Disable the SSH login-failure rule (`A-LOGIN`).** Its local finding and the dependent cross-file login finding should disappear. The web login finding and the separate probing relationship should survive, leaving **10 findings**.
+
+The reviewer also recommends reading the actual CLI output as an analyst and checking that **every finding** identifies its evidence, explains why it fired, and gives a concrete follow-up.
+
+I recorded the agreed **Python, pytest, and in-memory** stack. Performance stays limited to elapsed time, peak memory, and correct findings at **1,000 and 10,000 lines**. Continuous processing remains a design discussion. The frozen fixtures are ready for your acceptance.
+
+=== Exchange 15 ===
+
+[User]
+oo good, i agree with both additional cases, lets include them
+
+i approve test data and stack, update project and prepare commit
+
+[Assistant (progress)]
+I’ll add the two approved cases to the frozen fixtures, have their expected results independently checked, and record your approval of the test data and stack. Then I’ll create the local commit and verify its contents.
+
+[Fixture author (approved additions)]
+Added and materialized two runs in `work/test-data/`. Both use the original I1 bytes and expect 45 physical lines, 44 recognizable events, and one malformed-row diagnostic.
+
+| Run | Expected findings | Evidence checked |
+|---|---|---|
+| `I1-neutral-filenames` | 7 web, 3 auth, 2 cross-file | `part-01.log` contains web rows and `part-02.log` contains auth rows with the 2025 UTC clock. Every I1 finding and window retains its exact membership. The diagnostic maps to `part-01.log` line 26. The manifest identifies each format for a future CLI that requires explicit selection. |
+| `D2-disable-A-LOGIN` | 7 web, 2 auth, 1 cross-file | Disabling only A-LOGIN removes that finding and X-LOGIN. A1–A5 are parsed and newly uncited. W-LOGIN keeps W3–W7. X-PROBE keeps W9–W12 and A6–A8. All other eligible findings and the W26 diagnostic match I1. |
+
+The author self-check passed. I regenerated the oracle, ran `python -B work/test-data/functional.py --verify`, materialized both cases into empty directories, and compared their input bytes, settings, physical line maps, findings, windows, diagnostics and uncited rows. The original 165 entries form a byte-identical prefix of the 167-entry oracle. All 12 other inventoried files, including the benchmark pack, retain their prior hashes.
+
+The three amended files have these SHA-256 digests.
+
+```text
+7057a266618ec3b7b894170285946810f4a3a0a802bc24f8ddbe69aa5e0dc963  work/test-data/functional.py
+4d393455432fdffcb6b42ae201c9811de1c873611fe945df68748ed3cc4a1ae3  work/test-data/FUNCTIONAL.md
+acf062b03849e9cf2b555b60fee9f0ae7463829221fc82cd56f63d3749f7c977  work/test-data/oracle.jsonl
+```
+
+Independent verification is pending. The finding totals are fixture expectations for later CLI execution.
+
+[Assistant (progress)]
+Both new cases materialize from the original sample logs. I verified the expected counts of 12 and 10 findings and confirmed that the first 165 oracle entries are byte-for-byte unchanged. The amended pack is now with the independent reviewer.
+
+[Independent reviewer (approved additions)]
+**Independent fixture review — pass on all three criteria.** I materialized both cases using the documented generator, compared their inputs with the original brief and frozen baseline, and checked physical row references, timestamps, finding membership, diagnostics and expected exit outcomes. This review covers the fixtures and their expected results. CLI execution remains pending.
+
+| Criterion | Expected and observed | Verdict |
+|---|---|---|
+| Neutral filenames | `part-01.log` contained the original web bytes and `part-02.log` the original auth bytes. The format mapping identified both correctly and assigned 2025 UTC to the renamed auth input. All 45 physical rows, 44 recognizable events, 7 web findings, 3 auth findings and 2 cross-file findings matched. Every reference resolved under the new filenames, including the sole diagnostic at `part-01.log` line 26. | pass |
+| Disable A-LOGIN | A-LOGIN was the sole override. All 44 events retained their timestamps. A1–A5 were the only newly uncited rows. The oracle retained 7 web findings, 2 auth findings and one X-PROBE relationship. Its exact window contained W9–W12 and A6–A8 at 10:00:09–10:00:12 UTC. W-LOGIN retained W3–W7. W26 remained the sole diagnostic, with a complete outcome and zero exit expected. | pass |
+| Preserve the frozen pack | The first 165 oracle entries reproduced the historical SHA-256 `35ad32854276ef7284d437e7f9142ac037fe62b13b6613990b647cced7109204`. The two named cases were the only additions. All 15 files matched the amended inventory. Only the guide, generator and oracle differed from the historical inventory. Both documented variants materialized successfully. | pass |
+
+The reviewed snapshot is `evidence/test-data-approved-sha256.txt`, SHA-256 `00ae3b3e39e083966facb009973dec2a5bf98f76caa7c592d4b19dc70073eb64`.
+
+[Assistant (progress)]
+The independent reviewer passed both new cases and verified all 15 files against the amended inventory. I’ll record that verdict and check the staged files before creating the commit.

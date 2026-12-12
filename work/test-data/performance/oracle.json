@@ -1,0 +1,60 @@
+{
+  "rule_settings": {
+    "specification": "work/acceptance-matrix.md, section 2",
+    "all_rules_enabled_at_accepted_settings": true,
+    "auth_year": 2024,
+    "auth_timezone": "UTC",
+    "web_offset": "+0000"
+  },
+  "occurrences": {
+    "W": "webserver.log",
+    "A": "auth.log",
+    "number": "1-based physical line in the file of the selected size",
+    "first_line_utc": "2024-06-08T08:00:00Z",
+    "seconds_per_line_in_each_file": 1
+  },
+  "expected_at_each_size": {
+    "outcome": "completed",
+    "malformed_records": [],
+    "unresolved_times": [],
+    "diagnostics": [],
+    "logical_findings": 4,
+    "findings_by_type": {"web": 2, "auth": 1, "cross_file": 1},
+    "local_findings": [
+      {"id": "web-login", "rule": "W-LOGIN", "source": "198.51.100.40", "evidence": ["W51", "W52", "W53", "W54"]},
+      {"id": "ssh-login", "rule": "A-LOGIN", "source": "198.51.100.40", "account": "records", "evidence": ["A51", "A52", "A53", "A54"]},
+      {"id": "admin-probe", "rule": "W-ADMIN", "source": "203.0.113.82", "evidence_key_in_each_size": "admin_probe_evidence"}
+    ],
+    "cross_file_findings": [
+      {
+        "rule": "X-LOGIN",
+        "source": "198.51.100.40",
+        "pair": ["web-login", "ssh-login"],
+        "maximal_windows": [["W51", "W52", "W53", "W54", "A51", "A52", "A53", "A54"]]
+      }
+    ],
+    "excluded_evidence": "Every physical line outside the listed local findings."
+  },
+  "sizes": {
+    "1000": {
+      "rows_per_file": 500,
+      "recognizable_events": 1000,
+      "routine_events": 989,
+      "admin_probe_evidence": ["W497", "W498", "W499"],
+      "sha256": {
+        "webserver.log": "04463a50b91f9961c340a469f68a3c4f7c00c198e7313043a2b9257d1a374542",
+        "auth.log": "b85e655433835b786fc6f1be5b804d425f12f6d7cdee63d88d41191c776ce4d2"
+      }
+    },
+    "10000": {
+      "rows_per_file": 5000,
+      "recognizable_events": 10000,
+      "routine_events": 9989,
+      "admin_probe_evidence": ["W4997", "W4998", "W4999"],
+      "sha256": {
+        "webserver.log": "7ea61a400df2882c0fd61674b7e5f82016d31e69245bc27eadf252650fb9424a",
+        "auth.log": "caaaa0725ab3803225afebc3be38058ba7de35e09a7aa590effa9696d4a8a414"
+      }
+    }
+  }
+}

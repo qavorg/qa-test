@@ -1,0 +1,97 @@
+{
+  "W-LOGIN": {
+    "method": "POST",
+    "route": "/login",
+    "status": 401,
+    "minimum": 4,
+    "seconds": 5,
+    "optional_later_status": 200,
+    "key": [
+      "source"
+    ]
+  },
+  "W-ADMIN": {
+    "path_or_descendants": "/admin",
+    "status": 403,
+    "minimum": 3,
+    "seconds": 5,
+    "key": [
+      "source"
+    ]
+  },
+  "W-PATHS": {
+    "distinct": "path",
+    "minimum": 7,
+    "seconds": 1,
+    "key": [
+      "source"
+    ]
+  },
+  "W-API": {
+    "method": "POST",
+    "route_prefix": "/api/",
+    "minimum": 5,
+    "seconds": 1,
+    "includes_status": 429,
+    "key": [
+      "source",
+      "route"
+    ]
+  },
+  "W-TRAVERSAL": {
+    "indicator": "parent-directory segment",
+    "per": "request"
+  },
+  "W-SQL": {
+    "sequences": [
+      "UNION SELECT",
+      "DROP TABLE"
+    ],
+    "case_sensitive": false,
+    "per": "request"
+  },
+  "A-LOGIN": {
+    "kind": "SSH failure",
+    "minimum": 4,
+    "seconds": 5,
+    "optional_later": "SSH acceptance",
+    "key": [
+      "source",
+      "account"
+    ]
+  },
+  "A-USERS": {
+    "kind": "SSH failure for invalid user",
+    "distinct": "account",
+    "minimum": 3,
+    "seconds": 5,
+    "key": [
+      "source"
+    ]
+  },
+  "A-SUDO": {
+    "file_argument": "/etc/shadow",
+    "per": "sudo record"
+  },
+  "X-LOGIN": {
+    "requires": [
+      "W-LOGIN",
+      "A-LOGIN"
+    ],
+    "key": [
+      "source"
+    ],
+    "seconds": 5
+  },
+  "X-PROBE": {
+    "requires": [
+      "W-ADMIN",
+      "A-USERS"
+    ],
+    "key": [
+      "source"
+    ],
+    "seconds": 5,
+    "optional_in_window": "W-TRAVERSAL"
+  }
+}

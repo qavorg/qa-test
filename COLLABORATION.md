@@ -94,3 +94,37 @@ The independent reviewer reproduced the inner-window results and requested expli
 The user reviewed and approved the revised [acceptance matrix](work/acceptance-matrix.md) and requested a local commit for review. The approved file has SHA-256 `93373F2169DC50E4B789A0F71BB3A329ED97A111446C7A90541124E5104899FC`, the version that passed the [independent recheck](evidence/expanded-matrix-verification.md#independent-recheck). User acceptance closes the matrix step. Independent fixture design is the next proposed step and awaits separate authorization.
 
 The author verified all nine staged paths, the approved matrix and brief hashes, and the previous transcript's byte prefix. All 23 user and assistant dialogue entries from the start of assessment planning through the initial closure update matched the original chat in order. The [independent packaging review](evidence/expanded-matrix-verification.md#local-commit-packaging-review-after-user-acceptance) passed all six checks. This entry, the review and the companion transcript entries were appended after that staged snapshot.
+
+## 2026-12-11 · Reviewed matrix commit pushed to master
+
+The user reviewed `30e97d2` and authorized pushing that commit to `master`. GitHub accepted the update from `0324af4`. A separate `git ls-remote --exit-code origin refs/heads/master` query returned `30e97d28f80c1d1e74884fb0024ec7541002788d`, matching the reviewed local commit. The independent fixture step still awaits approval.
+
+## 2026-12-12 · Fixture design and stack decision
+
+The user accepted the test-data proposal and chose Python and pytest. Given the assessment time limit, they requested simple load cases and basic performance measurements, and asked whether an in-memory implementation would suffice. The recommended finite-file design reads physical lines, keeps recognizable events and their source references in memory, and evaluates timed rules in resolved event-time order. Memory use can grow with the number of input rows and the resulting evidence. Later CLI runs should measure elapsed time and peak process memory for two declared file sizes.
+
+The approved functional expectations carry forward from the accepted matrix. The author asked the user to resolve the status of the advanced continuous-processing checks in Q4 and Q5 separately. Independent functional fixture design and preparation of the basic finite-file workload can proceed under either decision.
+
+The independent QA authors prepared [165 functional cases](work/test-data/FUNCTIONAL.md) and [one deterministic performance workload at 1,000 and 10,000 rows](work/test-data/performance/README.md). These reversible size choices give a tenfold increase in routine data while retaining the same four expected findings. Each workload can be regenerated and checked against its expected evidence before timing the eventual CLI. They are assessment measurements with no production capacity target.
+
+The [verification record](evidence/test-data-verification.md) distinguishes author self-checks, independent review and pending execution. A fresh reviewer checked all 165 functional runs and both performance sizes against physical rows and passed the agreed fixture criteria. The coordinating author added a line-ending attribute during review. The reviewer checked the final [15-file SHA-256 inventory](evidence/test-data-sha256.txt) at `355844fab114b3002fd50d17a2e31342f6d033253451c2b03a2a288cb7094c02`. The functional and performance data stayed byte-identical across that correction.
+
+The frozen pack awaits user acceptance. The recommended stack is Python and pytest with in-memory finite-file analysis. The basic performance measurements, denied-read runtime checks and all CLI comparisons await implementation. The proposed change to the Q4–Q5 execution obligation awaits user confirmation.
+
+The checkpoint carries forward the prior push reply from the original chat and appends the stack discussion, user decision, progress messages, and substantive QA author and reviewer responses. The previous transcript byte prefix was preserved. A first path check matched the URL scheme of the project commit link. The corrected drive-path check passed. The coordinator verified the frozen inventory, relative documentation links and checkout attributes.
+
+## 2026-12-12 · Review against the original brief
+
+The user confirmed the Python and pytest stack, in-memory file processing and the simple performance plan. The agreed measurements cover elapsed time, peak resident memory and expected findings for the existing 1,000- and 10,000-line inputs. This decision supersedes the execution obligations in Q4 and Q5 of the previously accepted matrix. The production discussion still covers continuous input, long-lived groups, late events, eviction and the limits of an in-memory batch run.
+
+Before deciding whether to close this stage, the user requested a fresh read-only review of the test data, expected results and scope against the original task, with particular attention to important omissions and disproportionate complexity.
+
+The [scope review](evidence/test-data-scope-review.md) passed all four design criteria and found no blocker in the frozen data. The reviewer recommends keeping the existing regression cases, ending fixture expansion, and reusing I1 at the public CLI with neutral filenames and with A-LOGIN disabled. For actionable output, inspect every finding for evidence, a reason and a follow-up when the CLI is runnable. The author verified the two coverage gaps against the oracle and checked the expected baseline counts for the disabled rule. The 15-file frozen inventory retained its reviewed hash. The user's decision on stage closure and authorization for implementation are pending.
+
+## 2026-12-12 · Test data and stack accepted
+
+The user approved the test data, both proposed fixture additions, and the Python, pytest and in-memory stack. They asked to update the project and prepare a local commit. The limited two-size performance plan stands. The original matrix, first inventory and earlier review findings are retained as historical evidence. Implementation is the next stage and awaits separate authorization.
+
+The new runs are `I1-neutral-filenames` and `D2-disable-A-LOGIN`. Both reuse the original 45 physical rows. The [approved 167-case pack](evidence/test-data-approved-sha256.txt) has inventory SHA-256 `00ae3b3e39e083966facb009973dec2a5bf98f76caa7c592d4b19dc70073eb64`. The QA author and coordinator materialized both variants and verified the expected findings and evidence. A different fresh reviewer passed all three [amendment checks](evidence/test-data-verification.md#2026-12-12--approved-additions-and-final-fixture-inventory), including the exact prefix of 165 previously frozen entries. The user's approval and the independent pass close the test-data stage.
+
+The commit scope includes the functional and performance fixtures, both inventories, review evidence, project checkpoint and transcript through the pre-commit update. A staging error displayed the local checkout path in a raw tool trace, which the transcript omits under its stated privacy convention.
