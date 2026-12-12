@@ -128,3 +128,9 @@ The user approved the test data, both proposed fixture additions, and the Python
 The new runs are `I1-neutral-filenames` and `D2-disable-A-LOGIN`. Both reuse the original 45 physical rows. The [approved 167-case pack](evidence/test-data-approved-sha256.txt) has inventory SHA-256 `00ae3b3e39e083966facb009973dec2a5bf98f76caa7c592d4b19dc70073eb64`. The QA author and coordinator materialized both variants and verified the expected findings and evidence. A different fresh reviewer passed all three [amendment checks](evidence/test-data-verification.md#2026-12-12--approved-additions-and-final-fixture-inventory), including the exact prefix of 165 previously frozen entries. The user's approval and the independent pass close the test-data stage.
 
 The commit scope includes the functional and performance fixtures, both inventories, review evidence, project checkpoint and transcript through the pre-commit update. A staging error displayed the local checkout path in a raw tool trace, which the transcript omits under its stated privacy convention.
+
+## 2026-12-12 · Approved fixtures on master
+
+The user authorized pushing all checkpoint materials and asked for verification on `master`. GitHub accepted the update from `30e97d2` to `eb144cd`. A separate live query for `refs/heads/master` returned `eb144cd9b6045c060f52f14aed39f09edc2343e2`, the reviewed local commit. The [push verification](evidence/fixture-push-verification.md) identifies the committed content checked against the approved scope. This follow-up checkpoint records the authorization, the previous closing reply and the verification on the branch.
+
+A fresh reviewer passed all five snapshot criteria, including replay of the 167-case verifier and regeneration of both benchmark sizes from the committed blobs. Actual CLI runtime and performance measurements await implementation.

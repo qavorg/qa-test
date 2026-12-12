@@ -732,3 +732,33 @@ The reviewed snapshot is `evidence/test-data-approved-sha256.txt`, SHA-256 `00ae
 
 [Assistant (progress)]
 The independent reviewer passed both new cases and verified all 15 files against the amended inventory. I’ll record that verdict and check the staged files before creating the commit.
+
+[Assistant]
+Created local commit **`eb144cd` — Freeze approved QA fixtures and record stack decision**. The test-data stage is closed. The working tree is clean, and `master` is one commit ahead of `origin/master`.
+
+The frozen pack contains **167 functional cases**. A fresh reviewer verified both additions: neutral filenames preserve all **12 expected findings** and update their file references, while disabling `A-LOGIN` leaves **10 expected findings**, including `X-PROBE`. The original 165 cases remain byte-identical. [Verification record](evidence/test-data-verification.md)
+
+The [project checkpoint](README.md) records the approved Python, pytest, and in-memory stack, with basic performance measurements at 1,000 and 10,000 lines. Actual CLI results and timings await implementation.
+
+=== Exchange 16 ===
+
+[User]
+ok push all stuff and verify everything we agreed is on master
+
+[Assistant (progress)]
+I’ll check the local commit and its contents, push to `master`, then verify the branch directly on the remote. I’ll compare the published fixture files, expected results, and stack decision with the approved versions.
+
+[Assistant (progress)]
+GitHub’s live `master` ref matches the approved commit `eb144cd`. All 15 fixture files match the approved hashes. I’ll include the push authorization and verification record on `master` so the project history covers this checkpoint too.
+
+[Independent reviewer (master contents)]
+**Independent snapshot review — pass.** I read Git blobs from commit `eb144cd9b6045c060f52f14aed39f09edc2343e2` and replayed its fixture generators in temporary storage. The replay left no project changes.
+
+| Criterion | Expected and observed | Verdict |
+| --- | --- | --- |
+| Fixture identity | The approved index had SHA-256 `00ae3b3e39e083966facb009973dec2a5bf98f76caa7c592d4b19dc70073eb64`. Its 15 paths exactly matched the committed fixture tree, and every file matched its indexed hash. | Pass |
+| Functional cases | The generator verified 167 distinct cases. The original 165 entries retained their recorded hash. Both new cases reproduced the brief’s 45 input rows, 44 events and one diagnostic at web line 26. | Pass |
+| Two additions | Neutral filenames preserved all 12 expected findings, their evidence and the renamed auth clock. Disabling only `A-LOGIN` left 10 expected findings, including the seven-row `X-PROBE` window. Only A1–A5 became newly uncited. | Pass |
+| Benchmark | Regeneration matched all four log hashes. At 1,000 and 10,000 rows, independent row checks supported the expected three local findings, one cross-file login finding and zero diagnostics. The routine row counts were 989 and 9,989. | Pass |
+| Scope and records | The checkpoint records the approved matrix and Python, in-memory file processing and pytest. It specifies elapsed time and peak resident memory for the two finite workloads and assigns sustained ingestion, late events and eviction to the design discussion. Both `TRANSCRIPT.txt` and `COLLABORATION.md` were nonempty committed blobs. | Pass |
+| Analyzer runtime | Actual CLI findings, elapsed time and peak memory await implementation. | Unverified |

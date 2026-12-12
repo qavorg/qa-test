@@ -8,7 +8,7 @@ The [functional fixtures](work/test-data/FUNCTIONAL.md) are frozen at 167 cases.
 
 The [benchmark](work/test-data/performance/README.md) uses 1,000 and 10,000 lines. Measure elapsed time and peak resident memory and check the four expected findings at each size. The approved scope supersedes the earlier execution plan in matrix Q4 and Q5. Sustained ingestion, late events and eviction belong in the production design discussion.
 
-The next step is implementation of the file CLI and requires separate authorization. Actual CLI behavior and performance measurements await that step.
+The [push verification](evidence/fixture-push-verification.md) records the approved fixture revision on `master`. The next step is implementation of the file CLI and requires separate authorization. Actual CLI behavior and performance measurements await that step.
 
 | File or directory | Purpose |
 | --- | --- |
