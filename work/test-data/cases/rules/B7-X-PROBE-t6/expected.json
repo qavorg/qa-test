@@ -1,0 +1,67 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 6,
+    "event_count": 6,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 2
+  },
+  "sha256": {
+    "auth.log": "a38987126f0174f06172f0e7379b68d0ff549ee6ec3082d25843f654057832a9",
+    "web.log": "755b071c65b3665042ab37e3e443fbf416effc394e3d9f60b93d79d25480d31f"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:58Z",
+    "web.log:3": "2028-02-28T23:59:58Z",
+    "auth.log:1": "2028-02-29T00:00:04Z",
+    "auth.log:2": "2028-02-29T00:00:04Z",
+    "auth.log:3": "2028-02-29T00:00:04Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-ADMIN",
+      "rule": "W-ADMIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    },
+    {
+      "id": "A-USERS",
+      "rule": "A-USERS",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3"
+      ],
+      "bounds_utc": [
+        "2028-02-29T00:00:04Z",
+        "2028-02-29T00:00:04Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

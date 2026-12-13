@@ -1,0 +1,145 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 12,
+    "event_count": 12,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 5
+  },
+  "sha256": {
+    "auth.log": "0263f400eb61e14f0af3a81edf50e808abdf364f271c4153df1293f8136de9d3",
+    "web.log": "dea9adda7abda62f17b7f651510c27d5569231b7bb10c2889c6e80b0688ee365"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z",
+    "web.log:3": "2028-02-29T00:00:00Z",
+    "web.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:59Z",
+    "auth.log:3": "2028-02-29T00:00:00Z",
+    "auth.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:5": "2028-02-28T23:59:58Z",
+    "auth.log:6": "2028-02-28T23:59:59Z",
+    "auth.log:7": "2028-02-29T00:00:00Z",
+    "auth.log:8": "2028-02-29T00:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "web",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:01Z"
+      ]
+    },
+    {
+      "id": "auth",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "alder"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:01Z"
+      ]
+    },
+    {
+      "id": "other",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "hazel"
+      },
+      "members": [
+        "auth.log:5",
+        "auth.log:6",
+        "auth.log:7",
+        "auth.log:8"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:01Z"
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "rule": "X-LOGIN",
+      "local_pair": [
+        "web",
+        "auth"
+      ],
+      "windows": [
+        {
+          "members": [
+            "web.log:1",
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "auth.log:1",
+            "auth.log:2",
+            "auth.log:3",
+            "auth.log:4"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:58Z",
+            "2028-02-29T00:00:01Z"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "X-LOGIN",
+      "local_pair": [
+        "web",
+        "other"
+      ],
+      "windows": [
+        {
+          "members": [
+            "web.log:1",
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "auth.log:5",
+            "auth.log:6",
+            "auth.log:7",
+            "auth.log:8"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:58Z",
+            "2028-02-29T00:00:01Z"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncited": []
+}

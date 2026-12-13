@@ -1,0 +1,134 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 14,
+    "event_count": 14,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 3
+  },
+  "sha256": {
+    "auth.log": "859c598cc7fb116f8add97e17580e485d5a15f9d7d8b5cd911fdce890c781a01",
+    "web.log": "cc7abdc67013d3741fca1ad9ed7cc25c9955f892e5a9b9bef7a580594f1cc218"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z",
+    "web.log:3": "2028-02-29T00:00:00Z",
+    "web.log:4": "2028-02-29T00:00:01Z",
+    "web.log:5": "2028-02-29T00:00:02Z",
+    "web.log:6": "2028-02-29T00:00:03Z",
+    "web.log:7": "2028-02-29T00:00:04Z",
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:59Z",
+    "auth.log:3": "2028-02-29T00:00:00Z",
+    "auth.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:5": "2028-02-29T00:00:02Z",
+    "auth.log:6": "2028-02-29T00:00:03Z",
+    "auth.log:7": "2028-02-29T00:00:04Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-LOGIN",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4",
+        "web.log:5",
+        "web.log:6",
+        "web.log:7"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:04Z"
+      ]
+    },
+    {
+      "id": "A-LOGIN",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "alder"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4",
+        "auth.log:5",
+        "auth.log:6",
+        "auth.log:7"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:04Z"
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "rule": "X-LOGIN",
+      "local_pair": [
+        "W-LOGIN",
+        "A-LOGIN"
+      ],
+      "windows": [
+        {
+          "members": [
+            "web.log:1",
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "web.log:5",
+            "web.log:6",
+            "auth.log:1",
+            "auth.log:2",
+            "auth.log:3",
+            "auth.log:4",
+            "auth.log:5",
+            "auth.log:6"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:58Z",
+            "2028-02-29T00:00:03Z"
+          ]
+        },
+        {
+          "members": [
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "web.log:5",
+            "web.log:6",
+            "web.log:7",
+            "auth.log:2",
+            "auth.log:3",
+            "auth.log:4",
+            "auth.log:5",
+            "auth.log:6",
+            "auth.log:7"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:59Z",
+            "2028-02-29T00:00:04Z"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncited": []
+}

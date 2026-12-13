@@ -1,0 +1,27 @@
+{
+  "args": [
+    "17-benign-search.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "17-benign-search.log": "3d74828e7dd8a5a056c1455bb38105d2209ff8c3c1eb0426ada072ca3bf392a8"
+  },
+  "event_utc": {
+    "17-benign-search.log:1": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "17-benign-search.log:1"
+  ]
+}

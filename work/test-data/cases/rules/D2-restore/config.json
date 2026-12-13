@@ -1,0 +1,13 @@
+{
+  "auth_clocks": {
+    "auth.log": {
+      "year": 2025,
+      "zone": "UTC"
+    }
+  },
+  "rules": {
+    "W-PATHS": {
+      "minimum": 7
+    }
+  }
+}

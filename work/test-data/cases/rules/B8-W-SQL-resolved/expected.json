@@ -1,0 +1,43 @@
+{
+  "args": [
+    "web.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "web.log": "ecee356b393ceeaddbb562b662594391ac12164cdbc347f68c321f2da91f8671"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-SQL",
+      "rule": "W-SQL",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "web.log:2"
+  ]
+}

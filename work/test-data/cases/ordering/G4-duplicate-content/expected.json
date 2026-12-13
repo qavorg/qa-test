@@ -1,0 +1,57 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 2
+  },
+  "sha256": {
+    "auth.log": "0cf715ec53de3f3a0252bd93e803adb9d36296444cc67b9ef0be445a0730f944"
+  },
+  "event_utc": {
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:58Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "one",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "maple"
+      },
+      "members": [
+        "auth.log:1"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    },
+    {
+      "id": "two",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "maple"
+      },
+      "members": [
+        "auth.log:2"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

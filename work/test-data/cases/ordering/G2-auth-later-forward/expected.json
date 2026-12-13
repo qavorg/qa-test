@@ -1,0 +1,51 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 5,
+    "event_count": 5,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "auth.log": "25e513f6b541299b9fbd2282f7f2a0ccb9c9353b7fae575c027c7b93469c0893"
+  },
+  "event_utc": {
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:59Z",
+    "auth.log:3": "2028-02-29T00:00:00Z",
+    "auth.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:5": "2028-02-29T00:00:02Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "A-LOGIN",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "alder"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4",
+        "auth.log:5"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:02Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

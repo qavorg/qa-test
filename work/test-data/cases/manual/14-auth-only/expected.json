@@ -1,0 +1,56 @@
+{
+  "args": [
+    "14-auth-only.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 5,
+    "event_count": 5,
+    "malformed": 0,
+    "unresolved": 5,
+    "finding_count": 0
+  },
+  "sha256": {
+    "14-auth-only.log": "ab6419c1dc0d14f3f38ab45d335b808fb4674929e09e1c437c4a9c893f8149b3"
+  },
+  "event_utc": {
+    "14-auth-only.log:1": null,
+    "14-auth-only.log:2": null,
+    "14-auth-only.log:3": null,
+    "14-auth-only.log:4": null,
+    "14-auth-only.log:5": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "14-auth-only.log:1",
+      "category": "missing_context"
+    },
+    {
+      "ref": "14-auth-only.log:2",
+      "category": "missing_context"
+    },
+    {
+      "ref": "14-auth-only.log:3",
+      "category": "missing_context"
+    },
+    {
+      "ref": "14-auth-only.log:4",
+      "category": "missing_context"
+    },
+    {
+      "ref": "14-auth-only.log:5",
+      "category": "missing_context"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "14-auth-only.log:1",
+    "14-auth-only.log:2",
+    "14-auth-only.log:3",
+    "14-auth-only.log:4",
+    "14-auth-only.log:5"
+  ]
+}

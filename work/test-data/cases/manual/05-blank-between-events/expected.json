@@ -1,0 +1,35 @@
+{
+  "args": [
+    "05-blank-between-events.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 3,
+    "event_count": 2,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "05-blank-between-events.log": "9a618afe5db9ed8495c3c13ca1ffaa561f7023a24abb6160ef8aa4a827d05b4b"
+  },
+  "event_utc": {
+    "05-blank-between-events.log:1": "2025-07-03T10:00:01Z",
+    "05-blank-between-events.log:3": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [
+    {
+      "ref": "05-blank-between-events.log:2",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "05-blank-between-events.log:1",
+    "05-blank-between-events.log:2",
+    "05-blank-between-events.log:3"
+  ]
+}

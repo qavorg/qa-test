@@ -1,4 +1,4 @@
-*.log text eol=lf
+*.log -text
 *.json text eol=lf
 *.jsonl text eol=lf
 *.py text eol=lf

@@ -1,0 +1,2 @@
+Feb 28 20:29:58 lab sudo: birch : TTY=pts/2 ; PWD=/ ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Feb 28 20:29:59 lab sudo: birch : TTY=pts/2 ; PWD=/ ; USER=root ; COMMAND=/bin/systemctl restart nginx

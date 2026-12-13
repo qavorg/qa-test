@@ -1,0 +1,39 @@
+{
+  "args": [
+    "web.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 7,
+    "event_count": 7,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "web.log": "2967d9127032e5a7a33e1bf3491945eb338e8e476b3f9b6b249f7002428ac490"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:58Z",
+    "web.log:3": "2028-02-28T23:59:58Z",
+    "web.log:4": "2028-02-28T23:59:58Z",
+    "web.log:5": "2028-02-28T23:59:58Z",
+    "web.log:6": "2028-02-28T23:59:58Z",
+    "web.log:7": "2028-02-29T00:00:00Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "web.log:1",
+    "web.log:2",
+    "web.log:3",
+    "web.log:4",
+    "web.log:5",
+    "web.log:6",
+    "web.log:7"
+  ]
+}

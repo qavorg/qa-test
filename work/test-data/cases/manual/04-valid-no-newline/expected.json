@@ -1,0 +1,27 @@
+{
+  "args": [
+    "04-valid-no-newline.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "04-valid-no-newline.log": "33654e2db33ee0ad0ca7da7f6598f5fe4c7b741700c6b00ac3652d0c5a0ff2aa"
+  },
+  "event_utc": {
+    "04-valid-no-newline.log:1": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "04-valid-no-newline.log:1"
+  ]
+}

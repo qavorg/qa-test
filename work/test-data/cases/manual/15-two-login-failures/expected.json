@@ -1,0 +1,29 @@
+{
+  "args": [
+    "15-two-login-failures.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "15-two-login-failures.log": "26dc0c406a13abc24bfacb3942aae8ad3f655e6c422cae23e0a702242e6848ce"
+  },
+  "event_utc": {
+    "15-two-login-failures.log:1": "2025-07-03T10:00:01Z",
+    "15-two-login-failures.log:2": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "15-two-login-failures.log:1",
+    "15-two-login-failures.log:2"
+  ]
+}

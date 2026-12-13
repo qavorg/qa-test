@@ -1,0 +1,6 @@
+Feb 28 20:30:04 lab sshd[81]: Failed password for invalid user guest1 from 192.0.2.145 port 24000 ssh2
+Feb 28 20:30:06 lab sshd[81]: Failed password for invalid user guest2 from 192.0.2.145 port 24000 ssh2
+Feb 28 20:30:09 lab sshd[81]: Failed password for invalid user guest3 from 192.0.2.145 port 24000 ssh2
+Feb 28 20:30:34 lab sshd[81]: Failed password for invalid user guest1 from 192.0.2.145 port 24000 ssh2
+Feb 28 20:30:36 lab sshd[81]: Failed password for invalid user guest2 from 192.0.2.145 port 24000 ssh2
+Feb 28 20:30:39 lab sshd[81]: Failed password for invalid user guest3 from 192.0.2.145 port 24000 ssh2

@@ -1,0 +1,32 @@
+{
+  "args": [
+    "19-long-pid.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 1,
+    "event_count": 0,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "19-long-pid.log": "189e34178fc3b2dd88c3516f8e9f48c0ba52270ba5f2745ad9171002b3cdbec4"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "19-long-pid.log:1",
+      "category": "malformed",
+      "reason": "invalid_integer",
+      "field": "pid"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "19-long-pid.log:1"
+  ]
+}

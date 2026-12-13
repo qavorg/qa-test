@@ -1,0 +1,31 @@
+{
+  "args": [
+    "denied.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "input_error",
+    "lines": 0,
+    "event_count": 0,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "denied.log": "14b684f5c8231d21ea507c0a76e6246577f9a68c0e2d6a7259808f4768a49895"
+  },
+  "event_utc": {},
+  "row_diagnostics": [],
+  "run_diagnostics": [
+    {
+      "path": "denied.log",
+      "cause": "unreadable"
+    }
+  ],
+  "local": [],
+  "cross": [],
+  "uncited": [],
+  "filesystem": {
+    "denied": "denied.log"
+  }
+}

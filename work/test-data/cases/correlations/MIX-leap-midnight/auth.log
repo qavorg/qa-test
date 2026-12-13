@@ -1,0 +1,9 @@
+Feb 28 20:29:58 lab sshd[80]: Failed password for rowan from 198.51.100.62 port 24000 ssh2
+Feb 28 20:29:59 lab sshd[80]: Failed password for rowan from 198.51.100.62 port 24000 ssh2
+Feb 28 20:30:00 lab sshd[80]: Failed password for rowan from 198.51.100.62 port 24000 ssh2
+Feb 28 20:30:00 lab sshd[80]: Failed password for elm from 198.51.100.62 port 24000 ssh2
+Feb 28 20:30:01 lab sshd[80]: Failed password for rowan from 198.51.100.62 port 24000 ssh2
+Feb 28 20:30:02 lab sudo: elm : TTY=pts/2 ; PWD=/ ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Feb 28 20:30:03 lab sshd[82]: Accepted password for rowan from 198.51.100.62 port 24000 ssh2
+Feb 28 20:30:04 lab sshd[83]: Accepted publickey for larch from 203.0.113.93 port 24000 ssh2
+Feb 28 20:30:10 lab sudo: larch : TTY=pts/2 ; PWD=/ ; USER=root ; COMMAND=/bin/cat /etc/shadow

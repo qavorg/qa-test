@@ -1,0 +1,29 @@
+{
+  "args": [
+    "directory"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "input_error",
+    "lines": 0,
+    "event_count": 0,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {},
+  "event_utc": {},
+  "row_diagnostics": [],
+  "run_diagnostics": [
+    {
+      "path": "directory",
+      "cause": "is_directory"
+    }
+  ],
+  "local": [],
+  "cross": [],
+  "uncited": [],
+  "filesystem": {
+    "directory": "directory"
+  }
+}

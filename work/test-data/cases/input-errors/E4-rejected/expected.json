@@ -1,0 +1,35 @@
+{
+  "args": [
+    "web.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 2,
+    "event_count": 0,
+    "malformed": 2,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "web.log": "170e516092e779eb8435efaaa778bf3c4f37b068b97d3bbf20dc7df15a946863"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "web.log:1",
+      "category": "malformed"
+    },
+    {
+      "ref": "web.log:2",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "web.log:1",
+    "web.log:2"
+  ]
+}

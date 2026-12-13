@@ -1,0 +1,102 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log",
+    "denied.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "partial",
+    "lines": 12,
+    "event_count": 12,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 3
+  },
+  "sha256": {
+    "auth.log": "e0329f6d32ec6da3d4dba10e03467ccc2574d87d336f1e616399bb9dc4be7f2d",
+    "denied.log": "14b684f5c8231d21ea507c0a76e6246577f9a68c0e2d6a7259808f4768a49895"
+  },
+  "event_utc": {
+    "auth.log:1": "2025-07-03T10:00:03Z",
+    "auth.log:2": "2025-07-03T10:00:04Z",
+    "auth.log:3": "2025-07-03T10:00:05Z",
+    "auth.log:4": "2025-07-03T10:00:06Z",
+    "auth.log:5": "2025-07-03T10:00:07Z",
+    "auth.log:6": "2025-07-03T10:00:09Z",
+    "auth.log:7": "2025-07-03T10:00:10Z",
+    "auth.log:8": "2025-07-03T10:00:11Z",
+    "auth.log:9": "2025-07-03T10:00:15Z",
+    "auth.log:10": "2025-07-03T10:00:18Z",
+    "auth.log:11": "2025-07-03T10:00:20Z",
+    "auth.log:12": "2025-07-03T10:00:25Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [
+    {
+      "path": "denied.log",
+      "cause": "unreadable"
+    }
+  ],
+  "local": [
+    {
+      "id": "A-LOGIN",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "10.0.0.50",
+        "account": "admin"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4",
+        "auth.log:5"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:03Z",
+        "2025-07-03T10:00:07Z"
+      ]
+    },
+    {
+      "id": "A-USERS",
+      "rule": "A-USERS",
+      "key": {
+        "source": "203.0.113.5"
+      },
+      "members": [
+        "auth.log:6",
+        "auth.log:7",
+        "auth.log:8"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:09Z",
+        "2025-07-03T10:00:11Z"
+      ]
+    },
+    {
+      "id": "A-SUDO",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "johndoe"
+      },
+      "members": [
+        "auth.log:9"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:15Z",
+        "2025-07-03T10:00:15Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "auth.log:10",
+    "auth.log:11",
+    "auth.log:12"
+  ],
+  "filesystem": {
+    "denied": "denied.log"
+  }
+}

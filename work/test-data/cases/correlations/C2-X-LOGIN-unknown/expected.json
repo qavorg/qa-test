@@ -1,0 +1,76 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 8,
+    "event_count": 8,
+    "malformed": 0,
+    "unresolved": 4,
+    "finding_count": 1
+  },
+  "sha256": {
+    "auth.log": "f0f0806b5f99d55c8bf6f27f699a926d29bd549c3b09ecf2fb23c5e7a32a0963",
+    "web.log": "dea9adda7abda62f17b7f651510c27d5569231b7bb10c2889c6e80b0688ee365"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z",
+    "web.log:3": "2028-02-29T00:00:00Z",
+    "web.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:1": null,
+    "auth.log:2": null,
+    "auth.log:3": null,
+    "auth.log:4": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "auth.log:1",
+      "category": "missing_time"
+    },
+    {
+      "ref": "auth.log:2",
+      "category": "missing_time"
+    },
+    {
+      "ref": "auth.log:3",
+      "category": "missing_time"
+    },
+    {
+      "ref": "auth.log:4",
+      "category": "missing_time"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "web",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "auth.log:1",
+    "auth.log:2",
+    "auth.log:3",
+    "auth.log:4"
+  ]
+}

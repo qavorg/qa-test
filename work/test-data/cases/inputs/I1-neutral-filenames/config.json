@@ -1,0 +1,9 @@
+{
+  "auth_clocks": {
+    "part-02.log": {
+      "year": 2025,
+      "zone": "UTC"
+    }
+  },
+  "rules": {}
+}

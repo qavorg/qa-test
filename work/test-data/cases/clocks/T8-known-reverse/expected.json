@@ -1,0 +1,33 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth-jan.log",
+    "auth-dec.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "auth-dec.log": "c3b777173c6b8a811696515b8529a790fe58fc37a61ab26a6edc7570eec218a0",
+    "auth-jan.log": "18bc2be7c43582978ca5f266c1c0fc79262fa9c0996fcfc4d61de0c64d911d94"
+  },
+  "event_utc": {
+    "auth-dec.log:1": "2025-12-31T23:59:59Z",
+    "auth-jan.log:1": "2026-01-01T00:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "auth-dec.log:1",
+    "auth-jan.log:1"
+  ]
+}

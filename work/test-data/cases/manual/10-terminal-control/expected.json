@@ -1,0 +1,40 @@
+{
+  "args": [
+    "10-terminal-control.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "10-terminal-control.log": "62f6f0ffd413cfa38c9c08716e31f13386409a3f67aa0bfe3b52e2d68d097a59"
+  },
+  "event_utc": {
+    "10-terminal-control.log:1": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.\u001b[31m10\u001b[0m"
+      },
+      "members": [
+        "10-terminal-control.log:1"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

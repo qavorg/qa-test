@@ -134,3 +134,83 @@ The commit scope includes the functional and performance fixtures, both inventor
 The user authorized pushing all checkpoint materials and asked for verification on `master`. GitHub accepted the update from `30e97d2` to `eb144cd`. A separate live query for `refs/heads/master` returned `eb144cd9b6045c060f52f14aed39f09edc2343e2`, the reviewed local commit. The [push verification](evidence/fixture-push-verification.md) identifies the committed content checked against the approved scope. This follow-up checkpoint records the authorization, the previous closing reply and the verification on the branch.
 
 A fresh reviewer passed all five snapshot criteria, including replay of the 167-case verifier and regeneration of both benchmark sizes from the committed blobs. Actual CLI runtime and performance measurements await implementation.
+
+## 2026-12-12 · Implementation planning and tool inventory
+
+The user authorized preparing a plan and checking the installed prerequisites. They requested automated tests, independent verification and a review before coding. They explicitly deferred installation. The [proposed plan](work/implementation-plan.md) carries forward the accepted finite-file Python design, 167 frozen cases and the two-size performance decision.
+
+The author verified all 15 fixture hashes, ran the fixture verifier, checked representative oracle counts, and checked all seven relative links in the proposed plan. The [verification record](evidence/implementation-plan-verification.md) documents the environment checks. Windows Python 3.13.5 has the required runtime modules and named-zone data. Pytest is missing there. The proposed isolated Windows test environment needs pytest and access to tzdata. The installed Ubuntu Python and GNU time can run the standard-library benchmark. No upgrade requirement was identified.
+
+Content-based input recognition, a single JSON configuration, text and JSON rendering, and the division between Windows development and Linux measurement are proposed choices. The functional cases, report inspections and benchmark can verify them. User acceptance, dependency setup, implementation and runtime results remain pending.
+
+A fresh reviewer passed all four planning criteria on SHA-256 `6215d28b6115857c23f5ad48bfbc3a4e45a0b8d6ab09baf3b01c52203744ad0e`. They repeated the fixture and Windows checks and traced the Linux prerequisites to the coordinator's direct probe because the review sandbox lacked WSL access. The [independent review](evidence/implementation-plan-verification.md#independent-plan-review) records the method and verdict for each criterion.
+
+## 2026-12-12 · Plan accepted and implementation executed
+
+The user approved the reviewed plan and JSON configuration, authorized installation in a local virtual environment, and requested implementation, automated tests, independent verification and instructions for manual checks, specifications and design patterns. The implementation uses the approved content-based format recognition, in-memory event-time analysis and one result for the text and JSON views. The [manual guide](work/verification-guide.md) explains the choices and how to repeat the checks. The user has yet to accept the implementation.
+
+Created the local environment and installed the tested pytest and Windows tzdata versions. The first download was blocked by the sandbox and the authorized retry succeeded. To exercise a real denied read on Windows, the tests hold the existing staged file with an exclusive OS handle and demonstrate a PermissionError under the identity running the CLI. This reversible fixture setup allowed both E2 and E3 to run.
+
+The first full run caught an incorrect false value for an absent SSH closure flag. The correction, full rerun, clean-source README replay and GNU time measurements are recorded in the [execution evidence](evidence/implementation-verification.md). Both performance sizes had four findings with correct memberships and zero diagnostics. The [implementation inventory](evidence/implementation-sha256.txt) identifies the files offered for independent review. This execution step authorizes local work and verification. Publication remains a separate decision.
+
+The final whitespace check removed one trailing README blank line. The handoff reviewer flagged the stale inventory reference in the evidence and confirmed its correction to `8523f0d7708777b4240dab8bcbc844799c91e554f55095f1b46fd605067d6f0c`. One reviewer verified the benchmark measurement method but could not finish their runtime replay. A separate fresh reviewer reproduced all 169 tests, the clean-source manual examples, physical evidence for both joins, denied-read behavior and both performance oracles. Their [independent verdict](evidence/implementation-verification.md#independent-verification) passed the CLI and manual handoff. WSL access prevented a second Linux time/RSS measurement. The work is ready for the user's manual verification.
+
+## 2026-12-12 · Manual application review
+
+The user requested concise application method notes, a three-level report design and verification of oversized numeric fields, unsafe display of input controls and inconsistent file identity. They asked to review the solutions before implementation. This checkpoint covers the five application modules. The user deferred their review of test automation.
+
+The [review proposal](work/manual-review.md) contains one note for each of the 27 handwritten functions, methods and properties. The [verification record](evidence/manual-review-verification.md) distinguishes the isolated numeric check from the end-to-end rendering and path checks. The author's self-check confirmed false positives and lost joins under path aliases, a raw tab in text output, and a field conversion failure escaping the scanner. The first attempted two-row alias check used two absolute names. The corrected replay explicitly checked the argument kinds and confirmed the false positive in both orders.
+
+The proposed default is full text to preserve the evidence and investigation step in existing CLI invocations. Compact views target human readers and JSON retains its complete result. Compare O1/O2, the baseline and the option combinations to verify these choices. The interpretation of invalid decimal fields as malformed rows reuses the accepted mixed-input and unrecognized-file dispositions. Verify the decision with mixed and wholly malformed files. Resolved path keys retain the documented working-directory base and first supplied evidence label. The alias permutations and distinct-file controls check that decision. The handling of conflicting clock aliases and the hard-link boundary are stated in the proposal. These design choices and implementation are pending user approval.
+
+The fresh reviewer passed the method and defect checks. They found that the first proposal did not preserve exact rejected locations in compact views when all rows are unrecognized. The author corrected the E4 requirements and acceptance check. The reviewer passed all five criteria on the corrected proposal, SHA-256 `b94697a712d93d21ad45343875b7180791e248a1d10bd78f7c5d7d297d2f876d`. The [initial and final verdicts](evidence/manual-review-verification.md#independent-review) are recorded separately from user acceptance.
+
+## 2026-12-12 · Approved manual review changes implemented
+
+The user accepted the findings and proposal, including full as the default. They explicitly requested direct application docstrings, notice for each duplicate input skipped, regression runs on actual files including the private manual fixtures, and independent verification before their next manual check.
+
+The 11 files in the [revision inventory](evidence/manual-review-implementation-sha256.txt) include the five application modules, tests, configuration and operator instructions. Structured JSON records skipped arguments separately from run errors so duplicates preserve the scan disposition. Human-readable notices identify both the skipped spelling and the first input. Compact views escape long attribution before truncating it. These choices were checked using the same inputs across formats and levels.
+
+The local QA files remain in the ignored scratch directory. Eight regression cases use them directly. Portable cases write real files and exercise every covered numeric conversion at and just beyond a smaller limit selected for the test interpreter. This keeps the boundary fixtures small while the supplied files cover the normal runtime limit. The final full run executed 191 tests, including the linked-directory case after Windows initially denied link creation in the sandbox. Both benchmark sizes passed the output oracle. The [verification record](evidence/manual-review-implementation.md) gives the checked version, fixture digests, observations and review outcome. User acceptance of this implementation is pending.
+
+The fresh reviewer verified the 11-file manifest, independently reran the full and focused regressions, and repeated the public CLI checks. Their full run had 190 passes with one environment skip. Link creation was unavailable to that reviewer. The author had directly verified the link case on the same revision. The [independent verdict](evidence/manual-review-implementation.md#independent-verification) records no requested correction. The implementation is ready for the user's manual verification.
+
+## 2026-12-12 · Application accepted and test automation planning opened
+
+The user explicitly accepted the application code and requested a maintainability proposal for the tests. They want ready-made log files and expectations by test type, repository-owned manual regressions, one shared CLI runner, shared fixtures in `conftest.py`, readable assertions, short docstrings and README instructions for running and extending the suite. They require the full test scope to survive the migration.
+
+The [proposal](work/test-automation-plan.md) covers a single test-suite refactor. The author confirmed 191 collected items and checked all 167 current functional expectations and 251 declared input hashes in memory. Keeping a case self-contained costs only 152,067 bytes for those log instances. The proposal therefore favors local copies for reviewability. Both benchmark sizes also fit in the repository. The coverage map and clean-source replay would verify that the suite can operate independently of generators and scratch files. The [plan verification](evidence/test-automation-plan-review.md) records the observations. Approval of the refactor is pending.
+
+A fresh reviewer passed the inventory, maintenance workflow and coverage-preservation criteria. They verified the final clarification identifying each local case as the sole editable expectation after migration. The final plan hash is `61bc4ff15ee8ab44935fc794c1be8075232a00752be9d50f114e819552b578e0`.
+
+## 2026-12-13 · Test automation refactor executed
+
+The user approved the refactor and requested preservation of the accepted coverage and expectations, tests for all three detail levels, regressions and independent verification. They confirmed that elapsed-time and memory measurement should remain separate from functional checks. Heavy-load testing and advanced optimization are outside this step.
+
+The suite now uses case-local physical expectations, real repository fixtures, a shared CLI runner and focused tests with docstrings. The author mapped all 191 former items and their embedded assertions, compared all 167 migrated oracles to their accepted versions, and verified the original bytes of all 23 operator logs. Added an inventory of the imported case directories to detect accidental loss while allowing new folders to be discovered automatically. The documented add-a-case workflow was verified with a new three-row case in a disposable copy.
+
+The old suite passed all 191 cases and the clean Git export passed all 311 current checks, including real directory-link and denied-read tests. A deliberately incorrect window member caused the expected test failure while the union of evidence stayed the same. The optional finite-workload measurement command was checked separately. The [verification record](evidence/test-refactor-verification.md) identifies the inventory, assertion mapping and observations. User acceptance of the test refactor is pending.
+
+The independent reviewer found that the absolute-only clock fixture had switched from UTC to +0000. The author restored the original three clock configurations, tested each in both input orders and refreshed the coverage IDs. The corrected clean suite passed all 311 checks. The test and fixture directories are staged for local review. All 302 log blobs were verified directly against the local Git index.
+
+The reviewer passed all six criteria on the corrected manifest `47b5da894f91a3b6d3867e2b25d23f08ef42cde45cc9bd0a114965999b3a266e`. Their clean suite had 310 passes and one environment skip for the directory alias. The author's link-capable run passed all 311. The [final verdict](evidence/test-refactor-verification.md#final-independent-verdict) records the source comparisons, mutation check and README replay. The suite is ready for the user's review.
+
+## 2026-12-13 · Test automation accepted and final assessment reviewed
+
+The user accepted the test refactor and authorized a final review of the entire project against the original brief, an independent check, README corrections and a project mark. Public release and the exact transcript for submission require a separate decision.
+
+The [assessment review](work/final-assessment-review.md) maps the brief to observed results. Because the brief gives no numerical rubric, the author assigned 90 points to the technical and quality criteria and 10 to submission materials and public delivery. The table shows each weight and deduction. This choice affects the review mark only.
+
+The complete solution is present locally. GitHub's private default branch still points to a fixture checkpoint. The author assembled an isolated Git candidate so the setup, app and tests could be checked as an evaluator would run them. The 634 runtime and test inputs had the same aggregate digest in the checkout and working source. All 311 tests passed on Windows and GNU/Linux. The 103 primary chat entries through exchange 22 were reconciled against the available project conversations. The [verification record](evidence/final-assessment-verification.md) gives the checked versions and methods.
+
+The README now supplies fresh setup instructions and documents option placement and two output wording issues. Application behavior, publication and approval of the transcript cutoff remain decisions for the user.
+
+The fresh reviewer passed the technical requirements on the supplied data, reproduced all three operator issues, and failed the public-delivery criterion. Their Windows run passed 310 tests with one environment-dependent link skip. They identified an overbroad statement about which examples were run on GNU/Linux. The author corrected it, and the reviewer passed the [final assessment](work/final-assessment-review.md) at SHA-256 `dce32e37c379e8053f6140f7ca263a8610669a6faa50724279e08686e8e9b143`. The review mark is 90/100, including a technical subtotal of 86/90. User acceptance of the final review is pending.
+
+## 2026-12-13 · Final review accepted and local commit authorized
+
+The user accepted the assessment review and requested a local commit on `master` containing the solution and full transcript for inspection before any push. The user will manage repository visibility. The three documented application issues remain as reviewed.
+
+The [transcript](TRANSCRIPT.txt) carries forward the closing reply from exchange 23 and the local-commit discussion in exchange 24. Its header explains inline privacy redactions and omitted tool and environment metadata. The user can approve this exact snapshot by commit ID following inspection. As with earlier snapshots, the commit handoff itself follows the cutoff.
+
+The [packaging check](evidence/local-commit-verification.md) records the verified Git tree, the 311-test replay, the independent package review and the transcript reconciliation. The author restored one previously omitted historical reviewer response and its chronological placement. Git history retains the existing configured author email. The exact local commit is the user's review copy.

@@ -1,0 +1,32 @@
+{
+  "args": [
+    "20-long-port.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 1,
+    "event_count": 0,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "20-long-port.log": "abadb12b424148d0faa42b9b15408f57d4f1aebcd3918ea83a650b76972b54a3"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "20-long-port.log:1",
+      "category": "malformed",
+      "reason": "invalid_integer",
+      "field": "port"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "20-long-port.log:1"
+  ]
+}

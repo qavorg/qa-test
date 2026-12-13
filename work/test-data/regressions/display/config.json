@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "W-API": {
+      "minimum": 1
+    }
+  }
+}

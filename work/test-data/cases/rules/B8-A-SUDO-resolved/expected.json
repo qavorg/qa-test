@@ -1,0 +1,45 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "auth.log": "b68fec96d49d0c013948f133c654e06297d2467c42de532110eed4294d180c06"
+  },
+  "event_utc": {
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:59Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "A-SUDO",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "birch"
+      },
+      "members": [
+        "auth.log:1"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "auth.log:2"
+  ]
+}

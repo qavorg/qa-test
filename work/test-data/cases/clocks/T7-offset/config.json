@@ -1,0 +1,12 @@
+{
+  "auth_clocks": {
+    "auth.log": {
+      "year": 2025,
+      "zone": "America/New_York",
+      "authoritative_offset_by_line": {
+        "1": "-05:00"
+      }
+    }
+  },
+  "rules": {}
+}

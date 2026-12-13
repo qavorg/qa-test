@@ -1,0 +1,13 @@
+{
+  "auth_clocks": {
+    "auth-a.log": {
+      "year": 2028,
+      "zone": "-03:30"
+    },
+    "auth-b.log": {
+      "year": 2028,
+      "zone": "-03:30"
+    }
+  },
+  "rules": {}
+}

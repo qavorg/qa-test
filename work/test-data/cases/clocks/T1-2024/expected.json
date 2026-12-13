@@ -1,0 +1,29 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "auth.log": "6c6df883518821c307acb1b8f5a375707757d09237a51c6636715b7d047c18ca"
+  },
+  "event_utc": {
+    "auth.log:1": "2024-07-03T08:00:03Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "auth.log:1"
+  ]
+}

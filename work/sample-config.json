@@ -1,0 +1,6 @@
+{
+  "auth_clocks": {
+    "work/test-data/baseline/auth.log": {"year": 2025, "zone": "UTC"}
+  },
+  "rules": {}
+}

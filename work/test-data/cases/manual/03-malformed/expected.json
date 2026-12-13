@@ -1,0 +1,30 @@
+{
+  "args": [
+    "03-malformed.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 1,
+    "event_count": 0,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "03-malformed.log": "bb98cb26373ba0deb674f45ba38c38a74404fbff5aa87650bfc1e02731ebd62f"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "03-malformed.log:1",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "03-malformed.log:1"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 2,
+  "summary": {
+    "disposition": "configuration_error",
+    "lines": 0,
+    "event_count": 0,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "auth.log": "e0329f6d32ec6da3d4dba10e03467ccc2574d87d336f1e616399bb9dc4be7f2d"
+  },
+  "event_utc": {},
+  "row_diagnostics": [],
+  "run_diagnostics": [
+    {
+      "setting": "year",
+      "value": 0
+    }
+  ],
+  "local": [],
+  "cross": [],
+  "uncited": []
+}

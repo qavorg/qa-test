@@ -1,0 +1,33 @@
+{
+  "args": [
+    "09-invalid-utf8-then-valid.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 1,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "09-invalid-utf8-then-valid.log": "ad02e546488892ad96257fb80c5d082f40e498a1e9cb2f564e0ccfe11d14a107"
+  },
+  "event_utc": {
+    "09-invalid-utf8-then-valid.log:2": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [
+    {
+      "ref": "09-invalid-utf8-then-valid.log:1",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "09-invalid-utf8-then-valid.log:1",
+    "09-invalid-utf8-then-valid.log:2"
+  ]
+}

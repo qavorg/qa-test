@@ -1,60 +1,17 @@
 {
-  "P1": {
-    "web": {
-      "distinct_sources": 14,
-      "method_counts": {"GET": 21, "POST": 11},
-      "status_counts": {"200": 16, "302": 1, "400": 1, "401": 4, "403": 4, "404": 5, "429": 1},
-      "complete_request_targets": {
-        "W14": "/search?q=' UNION SELECT * FROM users--",
-        "W15": "/search?q=O'Brien",
-        "W16": "/search?q=1; DROP TABLE users--"
-      }
-    },
-    "auth": {
-      "host_for_all": "server",
-      "distinct_sources": 3,
-      "ssh_columns": ["id", "kind", "method", "account", "invalid_user", "source", "port", "pid"],
-      "ssh_rows": [
-        ["A1", "failure", "password", "admin", false, "10.0.0.50", 52341, 1234],
-        ["A2", "failure", "password", "admin", false, "10.0.0.50", 52342, 1234],
-        ["A3", "failure", "password", "admin", false, "10.0.0.50", 52343, 1234],
-        ["A4", "failure", "password", "admin", false, "10.0.0.50", 52344, 1234],
-        ["A5", "acceptance", "password", "admin", false, "10.0.0.50", 52345, 1234],
-        ["A6", "failure", "password", "test", true, "203.0.113.5", 44123, 1235],
-        ["A7", "failure", "password", "root", true, "203.0.113.5", 44124, 1235],
-        ["A8", "failure", "password", "ubuntu", true, "203.0.113.5", 44125, 1235],
-        ["A10", "acceptance", "publickey", "deploy", false, "192.168.1.100", 39281, 1240],
-        ["A12", "preauth_close", null, null, null, "10.0.0.50", 52345, 1245]
-      ],
-      "sudo_columns": ["id", "actor", "target_user", "source", "tty", "pwd", "command"],
-      "sudo_rows": [
-        ["A9", "johndoe", "root", null, "pts/0", "/home/johndoe", "/bin/cat /etc/shadow"],
-        ["A11", "deploy", "root", null, "pts/1", "/var/www", "/bin/systemctl restart nginx"]
-      ]
-    }
-  },
-  "O1": {
-    "comparison": "Accept equivalent wording. Check the finding rule, observed source or actor, actual file/line, event time or unresolved status, reason and a concrete investigation step.",
-    "sql-14": {
-      "reason": "The request target contains the configured SQL word sequence.",
-      "investigate": "Inspect the application's handling of this search.",
-      "unestablished": "Database execution"
-    },
-    "A-SUDO": {
-      "reason": "The sudo record references the configured sensitive file.",
-      "investigate": "Verify the operator's authorization to access the file.",
-      "unestablished": "Source IP, authorization and command output"
-    },
-    "X-LOGIN": {
-      "reason": "The same IP meets both failure thresholds in one interval. The SSH service accepted a password and the web endpoint returned HTTP 200.",
-      "investigate": "Reconcile the accepted SSH session with the application authentication audit.",
-      "unestablished": "Web login success, shared identity and compromise"
-    }
-  },
-  "O2": {
-    "I1-P1-O1-O2-E5": {"findings": 12, "malformed": 1, "unresolved": 0, "lines": 45, "events": 44},
-    "P2": {"findings": 0, "malformed": 0, "unresolved": 0, "lines": 13, "events": 13}
-  },
-  "T1": {"clock_provenance": "Identify year and time zone as supplied for auth.log."},
-  "T7": {"ambiguous_utc_candidates": ["2025-11-02T05:30:00Z", "2025-11-02T06:30:00Z"], "selected_with_event_offset": "2025-11-02T06:30:00Z"}
+  "description": "Locations of the active supplemental expectations, relative to this index. Physical event references appear in the case files.",
+  "P1": "cases/inputs/I1-P1-O1-O2-E5/expected.json#parsed_fields",
+  "O1": "cases/inputs/I1-P1-O1-O2-E5/expected.json#guidance",
+  "O2": [
+    "cases/inputs/I1-P1-O1-O2-E5/expected.json#summary",
+    "cases/parsing/P2/expected.json#summary"
+  ],
+  "T1": [
+    "cases/clocks/T1-2024/config.json",
+    "cases/clocks/T1-2025/config.json"
+  ],
+  "T7": [
+    "cases/clocks/T7-ambiguous/expected.json#utc_candidates",
+    "cases/clocks/T7-offset/expected.json#event_utc"
+  ]
 }

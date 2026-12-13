@@ -1,0 +1,21 @@
+{
+  "args": [],
+  "exit_code": 2,
+  "summary": {
+    "disposition": "usage_error",
+    "lines": 0,
+    "event_count": 0,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {},
+  "event_utc": {},
+  "row_diagnostics": [],
+  "run_diagnostics": [
+    "at_least_one_input_required"
+  ],
+  "local": [],
+  "cross": [],
+  "uncited": []
+}

@@ -1,0 +1,13 @@
+{
+  "auth_clocks": {
+    "auth-east.log": {
+      "year": 2024,
+      "zone": "+02:00"
+    },
+    "auth-west.log": {
+      "year": 2025,
+      "zone": "UTC"
+    }
+  },
+  "rules": {}
+}

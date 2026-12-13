@@ -1,0 +1,94 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 7,
+    "event_count": 7,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 3
+  },
+  "sha256": {
+    "auth.log": "ade0d0e1a349e23e6331b331a2464e97e787ebff399ddd6eaf003c12db32484a",
+    "web.log": "5abbc448568eb4c42aa26fbee8653b9577c0ece7cbd9228d2afeb23e99471f05"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-29T00:00:03Z",
+    "web.log:2": "2028-02-29T00:00:03Z",
+    "web.log:3": "2028-02-29T00:00:03Z",
+    "web.log:4": "2028-02-29T00:00:03Z",
+    "auth.log:1": "2028-02-28T23:59:58Z",
+    "auth.log:2": "2028-02-28T23:59:58Z",
+    "auth.log:3": "2028-02-28T23:59:58Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-ADMIN",
+      "rule": "W-ADMIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-29T00:00:03Z",
+        "2028-02-29T00:00:03Z"
+      ]
+    },
+    {
+      "id": "A-USERS",
+      "rule": "A-USERS",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "rule": "X-PROBE",
+      "local_pair": [
+        "W-ADMIN",
+        "A-USERS"
+      ],
+      "windows": [
+        {
+          "members": [
+            "web.log:1",
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "auth.log:1",
+            "auth.log:2",
+            "auth.log:3"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:58Z",
+            "2028-02-29T00:00:03Z"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncited": []
+}

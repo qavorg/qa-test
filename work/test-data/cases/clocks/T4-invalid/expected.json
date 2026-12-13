@@ -1,0 +1,68 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 2,
+    "finding_count": 2
+  },
+  "sha256": {
+    "auth.log": "daeaa778cdc9e8f81aa17efa48fa3113914176bc3be6a489fbf2e7ba4af0a115",
+    "web.log": "c7ed09b83b5a0f0f4483806db37d71c4cb616c931b515c7b7899c14d2a8a7254"
+  },
+  "event_utc": {
+    "web.log:1": null,
+    "auth.log:1": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "web.log:1",
+      "category": "invalid_time"
+    },
+    {
+      "ref": "auth.log:1",
+      "category": "invalid_time"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "sql-14",
+      "rule": "W-SQL",
+      "key": {
+        "source": "10.0.0.88"
+      },
+      "members": [
+        "web.log:1"
+      ],
+      "bounds_utc": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "A-SUDO",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "johndoe"
+      },
+      "members": [
+        "auth.log:1"
+      ],
+      "bounds_utc": [
+        null,
+        null
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

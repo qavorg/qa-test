@@ -1,0 +1,13 @@
+{
+  "auth_clocks": {
+    "auth-dec.log": {
+      "zone": "UTC",
+      "year": 2025
+    },
+    "auth-jan.log": {
+      "zone": "UTC",
+      "year": 2026
+    }
+  },
+  "rules": {}
+}

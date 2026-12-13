@@ -1,0 +1,43 @@
+{
+  "args": [
+    "web.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "web.log": "fecedf239c4c384c039f278865556fa01969dce818befc346462f1383d602cd7"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "web.log:2"
+  ]
+}

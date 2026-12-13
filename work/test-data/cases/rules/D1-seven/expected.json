@@ -1,0 +1,52 @@
+{
+  "args": [
+    "web.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 7,
+    "event_count": 7,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "web.log": "f804be68005492f62b9343679b4bbad80f43b8f34168f1aec6c0b959c7702432"
+  },
+  "event_utc": {
+    "web.log:1": "2025-07-03T10:00:18Z",
+    "web.log:2": "2025-07-03T10:00:18Z",
+    "web.log:3": "2025-07-03T10:00:18Z",
+    "web.log:4": "2025-07-03T10:00:18Z",
+    "web.log:5": "2025-07-03T10:00:18Z",
+    "web.log:6": "2025-07-03T10:00:19Z",
+    "web.log:7": "2025-07-03T10:00:19Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-PATHS",
+      "rule": "W-PATHS",
+      "key": {
+        "source": "172.16.0.20"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4",
+        "web.log:5",
+        "web.log:6",
+        "web.log:7"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:18Z",
+        "2025-07-03T10:00:19Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

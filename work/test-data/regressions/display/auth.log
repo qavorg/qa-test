@@ -1,0 +1,2 @@
+Jul  3 10:00:00 host sudo: reviewer : TTY=tty ; PWD=/ ; USER=root ; COMMAND=echo review
+Jul  3 10:00:00 host sudo: reviewer : TTY=tty ; PWD=/ ; USER=root ; COMMAND=echo review

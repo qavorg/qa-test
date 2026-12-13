@@ -1,0 +1,32 @@
+{
+  "args": [
+    "18-command-as-data.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 1,
+    "finding_count": 0
+  },
+  "sha256": {
+    "18-command-as-data.log": "014fbca450536a34dd25f674c559b885f427d0f19d98d8578bb8c4597abec0c2"
+  },
+  "event_utc": {
+    "18-command-as-data.log:1": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "18-command-as-data.log:1",
+      "category": "missing_context"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "18-command-as-data.log:1"
+  ]
+}

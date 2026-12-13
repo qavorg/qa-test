@@ -1,0 +1,45 @@
+{
+  "args": [
+    "11-missing-timestamp.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 1,
+    "finding_count": 1
+  },
+  "sha256": {
+    "11-missing-timestamp.log": "cb00729078f9451f62d29fb601532254053a29d811f3099186d924d4b8151acf"
+  },
+  "event_utc": {
+    "11-missing-timestamp.log:1": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "11-missing-timestamp.log:1",
+      "category": "missing_time"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.10"
+      },
+      "members": [
+        "11-missing-timestamp.log:1"
+      ],
+      "bounds_utc": [
+        null,
+        null
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

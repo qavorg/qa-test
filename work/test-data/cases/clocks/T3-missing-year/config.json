@@ -1,0 +1,8 @@
+{
+  "auth_clocks": {
+    "auth.log": {
+      "zone": "UTC"
+    }
+  },
+  "rules": {}
+}

@@ -1,0 +1,40 @@
+{
+  "args": [
+    "16-sql-indicator.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "16-sql-indicator.log": "0929ffd11dc6cf4a5a533c47f5f666bfad0ad30ccc26dc3e0aefb91f490ec8b9"
+  },
+  "event_utc": {
+    "16-sql-indicator.log:1": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-SQL",
+      "rule": "W-SQL",
+      "key": {
+        "source": "192.0.2.10"
+      },
+      "members": [
+        "16-sql-indicator.log:1"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

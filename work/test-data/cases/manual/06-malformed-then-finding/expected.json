@@ -1,0 +1,47 @@
+{
+  "args": [
+    "06-malformed-then-finding.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 1,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "06-malformed-then-finding.log": "e83343b12d94b85f89953fbd1d11a3695a6fd234d82a46baef1291e347011431"
+  },
+  "event_utc": {
+    "06-malformed-then-finding.log:2": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [
+    {
+      "ref": "06-malformed-then-finding.log:1",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.10"
+      },
+      "members": [
+        "06-malformed-then-finding.log:2"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "06-malformed-then-finding.log:1"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 12,
+    "event_count": 12,
+    "malformed": 0,
+    "unresolved": 12,
+    "finding_count": 1
+  },
+  "sha256": {
+    "auth.log": "e0329f6d32ec6da3d4dba10e03467ccc2574d87d336f1e616399bb9dc4be7f2d"
+  },
+  "event_utc": {
+    "auth.log:1": null,
+    "auth.log:2": null,
+    "auth.log:3": null,
+    "auth.log:4": null,
+    "auth.log:5": null,
+    "auth.log:6": null,
+    "auth.log:7": null,
+    "auth.log:8": null,
+    "auth.log:9": null,
+    "auth.log:10": null,
+    "auth.log:11": null,
+    "auth.log:12": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "auth.log:1",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:2",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:3",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:4",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:5",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:6",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:7",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:8",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:9",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:10",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:11",
+      "category": "missing_context"
+    },
+    {
+      "ref": "auth.log:12",
+      "category": "missing_context"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "A-SUDO",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "johndoe"
+      },
+      "members": [
+        "auth.log:9"
+      ],
+      "bounds_utc": [
+        null,
+        null
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "auth.log:1",
+    "auth.log:10",
+    "auth.log:11",
+    "auth.log:12",
+    "auth.log:2",
+    "auth.log:3",
+    "auth.log:4",
+    "auth.log:5",
+    "auth.log:6",
+    "auth.log:7",
+    "auth.log:8"
+  ]
+}

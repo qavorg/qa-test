@@ -1,0 +1,55 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 13,
+    "event_count": 13,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "auth.log": "2bfb23039bfb0828e98ad7009b554a9f359302144869b55a0cf7b55ca26e19f8",
+    "web.log": "178653e0115c3410f519f2d634b2fd552ee6b7133109c47e70183540706be01f"
+  },
+  "event_utc": {
+    "web.log:1": "2025-07-03T10:00:01Z",
+    "web.log:2": "2025-07-03T10:00:02Z",
+    "web.log:3": "2025-07-03T10:00:08Z",
+    "web.log:4": "2025-07-03T10:00:13Z",
+    "web.log:5": "2025-07-03T10:00:15Z",
+    "web.log:6": "2025-07-03T10:00:17Z",
+    "web.log:7": "2025-07-03T10:00:18Z",
+    "web.log:8": "2025-07-03T10:00:20Z",
+    "web.log:9": "2025-07-03T10:00:22Z",
+    "web.log:10": "2025-07-03T10:00:25Z",
+    "auth.log:1": "2025-07-03T10:00:18Z",
+    "auth.log:2": "2025-07-03T10:00:20Z",
+    "auth.log:3": "2025-07-03T10:00:25Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "auth.log:1",
+    "auth.log:2",
+    "auth.log:3",
+    "web.log:1",
+    "web.log:10",
+    "web.log:2",
+    "web.log:3",
+    "web.log:4",
+    "web.log:5",
+    "web.log:6",
+    "web.log:7",
+    "web.log:8",
+    "web.log:9"
+  ]
+}

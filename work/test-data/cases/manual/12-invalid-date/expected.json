@@ -1,0 +1,45 @@
+{
+  "args": [
+    "12-invalid-date.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 1,
+    "event_count": 1,
+    "malformed": 0,
+    "unresolved": 1,
+    "finding_count": 1
+  },
+  "sha256": {
+    "12-invalid-date.log": "068ccf510932280ffc9492dab1ddfcfb910e8c913acfb33cc4175399676e761c"
+  },
+  "event_utc": {
+    "12-invalid-date.log:1": null
+  },
+  "row_diagnostics": [
+    {
+      "ref": "12-invalid-date.log:1",
+      "category": "invalid_time"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.10"
+      },
+      "members": [
+        "12-invalid-date.log:1"
+      ],
+      "bounds_utc": [
+        null,
+        null
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

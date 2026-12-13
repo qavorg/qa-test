@@ -1,0 +1,30 @@
+{
+  "args": [
+    "02-blank-line.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 1,
+    "event_count": 0,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "02-blank-line.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "02-blank-line.log:1",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "02-blank-line.log:1"
+  ]
+}

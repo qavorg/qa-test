@@ -1,0 +1,13 @@
+{
+  "auth_clocks": {
+    "auth.log": {
+      "year": 2028,
+      "zone": "-03:30"
+    }
+  },
+  "rules": {
+    "X-LOGIN": {
+      "seconds": 11
+    }
+  }
+}

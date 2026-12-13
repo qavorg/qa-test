@@ -1,0 +1,33 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "auth-west.log",
+    "auth-east.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 2,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "auth-east.log": "6c6df883518821c307acb1b8f5a375707757d09237a51c6636715b7d047c18ca",
+    "auth-west.log": "6c6df883518821c307acb1b8f5a375707757d09237a51c6636715b7d047c18ca"
+  },
+  "event_utc": {
+    "auth-east.log:1": "2024-07-03T08:00:03Z",
+    "auth-west.log:1": "2025-07-03T10:00:03Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "auth-east.log:1",
+    "auth-west.log:1"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "args": [
+    "07-long-number.log"
+  ],
+  "exit_code": 1,
+  "summary": {
+    "disposition": "no_recognizable_input",
+    "lines": 1,
+    "event_count": 0,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 0
+  },
+  "sha256": {
+    "07-long-number.log": "064c6ff79296e3e86bcb771047a971c7847875e44f451bac1f945d4a389dbbaa"
+  },
+  "event_utc": {},
+  "row_diagnostics": [
+    {
+      "ref": "07-long-number.log:1",
+      "category": "malformed",
+      "reason": "invalid_integer",
+      "field": "size"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [],
+  "cross": [],
+  "uncited": [
+    "07-long-number.log:1"
+  ]
+}

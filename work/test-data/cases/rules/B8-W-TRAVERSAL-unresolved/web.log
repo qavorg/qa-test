@@ -1,0 +1,2 @@
+192.0.2.31 - -  "GET /admin/../../../etc/passwd HTTP/1.1" 400 48
+192.0.2.31 - -  "GET /docs/report.v2.txt HTTP/1.1" 200 48

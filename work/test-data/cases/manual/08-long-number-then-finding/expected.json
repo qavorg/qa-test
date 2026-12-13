@@ -1,0 +1,49 @@
+{
+  "args": [
+    "08-long-number-then-finding.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 2,
+    "event_count": 1,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "08-long-number-then-finding.log": "af2f2b6d13b6eed44c219177bcda8710b37cb19aa7d4f2af90fb95500404c51f"
+  },
+  "event_utc": {
+    "08-long-number-then-finding.log:2": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [
+    {
+      "ref": "08-long-number-then-finding.log:1",
+      "category": "malformed",
+      "reason": "invalid_integer",
+      "field": "size"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "192.0.2.10"
+      },
+      "members": [
+        "08-long-number-then-finding.log:2"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": [
+    "08-long-number-then-finding.log:1"
+  ]
+}

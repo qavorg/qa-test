@@ -1,0 +1,49 @@
+{
+  "args": [
+    "22-api-route-bell.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 5,
+    "event_count": 5,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "22-api-route-bell.log": "8e577e830ccc53b408eb63d3352eaa07e26fd87afee0753f7ddf040f831ca8dd"
+  },
+  "event_utc": {
+    "22-api-route-bell.log:1": "2025-07-03T10:00:01Z",
+    "22-api-route-bell.log:2": "2025-07-03T10:00:01Z",
+    "22-api-route-bell.log:3": "2025-07-03T10:00:01Z",
+    "22-api-route-bell.log:4": "2025-07-03T10:00:01Z",
+    "22-api-route-bell.log:5": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-API",
+      "rule": "W-API",
+      "key": {
+        "source": "192.0.2.10",
+        "route": "/api/demo\u0007QA"
+      },
+      "members": [
+        "22-api-route-bell.log:1",
+        "22-api-route-bell.log:2",
+        "22-api-route-bell.log:3",
+        "22-api-route-bell.log:4",
+        "22-api-route-bell.log:5"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

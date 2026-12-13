@@ -1,0 +1,12 @@
+{
+  "auth_clocks": {
+    "input.log": {
+      "year": 2025,
+      "zone": "UTC"
+    },
+    "next.log": {
+      "year": 2025,
+      "zone": "UTC"
+    }
+  }
+}

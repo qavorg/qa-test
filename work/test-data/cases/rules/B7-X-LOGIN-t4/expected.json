@@ -1,0 +1,98 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 8,
+    "event_count": 8,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 3
+  },
+  "sha256": {
+    "auth.log": "b657048e34eee51e0fc735a5044ceae196298089f08dd094dc7727b7d7118719",
+    "web.log": "de319d6a3dbef45f4a718b0e577006d2dc9e4dfc8f73f4015a157066446dedb6"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:58Z",
+    "web.log:3": "2028-02-28T23:59:58Z",
+    "web.log:4": "2028-02-28T23:59:58Z",
+    "auth.log:1": "2028-02-29T00:00:02Z",
+    "auth.log:2": "2028-02-29T00:00:02Z",
+    "auth.log:3": "2028-02-29T00:00:02Z",
+    "auth.log:4": "2028-02-29T00:00:02Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-LOGIN",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-28T23:59:58Z"
+      ]
+    },
+    {
+      "id": "A-LOGIN",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "alder"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-29T00:00:02Z",
+        "2028-02-29T00:00:02Z"
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "rule": "X-LOGIN",
+      "local_pair": [
+        "W-LOGIN",
+        "A-LOGIN"
+      ],
+      "windows": [
+        {
+          "members": [
+            "web.log:1",
+            "web.log:2",
+            "web.log:3",
+            "web.log:4",
+            "auth.log:1",
+            "auth.log:2",
+            "auth.log:3",
+            "auth.log:4"
+          ],
+          "bounds_utc": [
+            "2028-02-28T23:59:58Z",
+            "2028-02-29T00:00:02Z"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncited": []
+}

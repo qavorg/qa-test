@@ -1,0 +1,46 @@
+{
+  "args": [
+    "13-identical-login-rows.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 4,
+    "event_count": 4,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 1
+  },
+  "sha256": {
+    "13-identical-login-rows.log": "d91de2cd548fe8ba342cebc26195f76c5fa081705a775348a535f428244f2636"
+  },
+  "event_utc": {
+    "13-identical-login-rows.log:1": "2025-07-03T10:00:01Z",
+    "13-identical-login-rows.log:2": "2025-07-03T10:00:01Z",
+    "13-identical-login-rows.log:3": "2025-07-03T10:00:01Z",
+    "13-identical-login-rows.log:4": "2025-07-03T10:00:01Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-LOGIN",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "198.51.100.40"
+      },
+      "members": [
+        "13-identical-login-rows.log:1",
+        "13-identical-login-rows.log:2",
+        "13-identical-login-rows.log:3",
+        "13-identical-login-rows.log:4"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:01Z",
+        "2025-07-03T10:00:01Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

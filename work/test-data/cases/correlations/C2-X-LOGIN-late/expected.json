@@ -1,0 +1,72 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "web.log",
+    "auth.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 8,
+    "event_count": 8,
+    "malformed": 0,
+    "unresolved": 0,
+    "finding_count": 2
+  },
+  "sha256": {
+    "auth.log": "3434b5409b3764bd1e03e18decbda19104eae9f8d2083843d5a00ebe29163813",
+    "web.log": "dea9adda7abda62f17b7f651510c27d5569231b7bb10c2889c6e80b0688ee365"
+  },
+  "event_utc": {
+    "web.log:1": "2028-02-28T23:59:58Z",
+    "web.log:2": "2028-02-28T23:59:59Z",
+    "web.log:3": "2028-02-29T00:00:00Z",
+    "web.log:4": "2028-02-29T00:00:01Z",
+    "auth.log:1": "2028-02-29T00:00:08Z",
+    "auth.log:2": "2028-02-29T00:00:09Z",
+    "auth.log:3": "2028-02-29T00:00:10Z",
+    "auth.log:4": "2028-02-29T00:00:11Z"
+  },
+  "row_diagnostics": [],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "web",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "192.0.2.31"
+      },
+      "members": [
+        "web.log:1",
+        "web.log:2",
+        "web.log:3",
+        "web.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-28T23:59:58Z",
+        "2028-02-29T00:00:01Z"
+      ]
+    },
+    {
+      "id": "auth",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "192.0.2.31",
+        "account": "alder"
+      },
+      "members": [
+        "auth.log:1",
+        "auth.log:2",
+        "auth.log:3",
+        "auth.log:4"
+      ],
+      "bounds_utc": [
+        "2028-02-29T00:00:08Z",
+        "2028-02-29T00:00:11Z"
+      ]
+    }
+  ],
+  "cross": [],
+  "uncited": []
+}

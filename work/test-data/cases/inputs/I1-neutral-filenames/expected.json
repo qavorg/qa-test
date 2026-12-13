@@ -1,0 +1,308 @@
+{
+  "args": [
+    "--config",
+    "config.json",
+    "part-01.log",
+    "part-02.log"
+  ],
+  "exit_code": 0,
+  "summary": {
+    "disposition": "complete",
+    "lines": 45,
+    "event_count": 44,
+    "malformed": 1,
+    "unresolved": 0,
+    "finding_count": 12
+  },
+  "sha256": {
+    "part-01.log": "53aded2edc238eff9ac314ab502322e538df4454e9879925739a5a3f17d7ba1d",
+    "part-02.log": "e0329f6d32ec6da3d4dba10e03467ccc2574d87d336f1e616399bb9dc4be7f2d"
+  },
+  "event_utc": {
+    "part-01.log:1": "2025-07-03T10:00:01Z",
+    "part-01.log:2": "2025-07-03T10:00:02Z",
+    "part-01.log:3": "2025-07-03T10:00:03Z",
+    "part-01.log:4": "2025-07-03T10:00:04Z",
+    "part-01.log:5": "2025-07-03T10:00:05Z",
+    "part-01.log:6": "2025-07-03T10:00:06Z",
+    "part-01.log:7": "2025-07-03T10:00:07Z",
+    "part-01.log:8": "2025-07-03T10:00:08Z",
+    "part-01.log:9": "2025-07-03T10:00:09Z",
+    "part-01.log:10": "2025-07-03T10:00:10Z",
+    "part-01.log:11": "2025-07-03T10:00:11Z",
+    "part-01.log:12": "2025-07-03T10:00:12Z",
+    "part-01.log:13": "2025-07-03T10:00:13Z",
+    "part-01.log:14": "2025-07-03T10:00:14Z",
+    "part-01.log:15": "2025-07-03T10:00:15Z",
+    "part-01.log:16": "2025-07-03T10:00:16Z",
+    "part-01.log:17": "2025-07-03T10:00:17Z",
+    "part-01.log:18": "2025-07-03T10:00:18Z",
+    "part-01.log:19": "2025-07-03T10:00:18Z",
+    "part-01.log:20": "2025-07-03T10:00:18Z",
+    "part-01.log:21": "2025-07-03T10:00:18Z",
+    "part-01.log:22": "2025-07-03T10:00:18Z",
+    "part-01.log:23": "2025-07-03T10:00:19Z",
+    "part-01.log:24": "2025-07-03T10:00:19Z",
+    "part-01.log:25": "2025-07-03T10:00:20Z",
+    "part-01.log:27": "2025-07-03T10:00:22Z",
+    "part-01.log:28": "2025-07-03T10:00:23Z",
+    "part-01.log:29": "2025-07-03T10:00:23Z",
+    "part-01.log:30": "2025-07-03T10:00:23Z",
+    "part-01.log:31": "2025-07-03T10:00:24Z",
+    "part-01.log:32": "2025-07-03T10:00:24Z",
+    "part-01.log:33": "2025-07-03T10:00:25Z",
+    "part-02.log:1": "2025-07-03T10:00:03Z",
+    "part-02.log:2": "2025-07-03T10:00:04Z",
+    "part-02.log:3": "2025-07-03T10:00:05Z",
+    "part-02.log:4": "2025-07-03T10:00:06Z",
+    "part-02.log:5": "2025-07-03T10:00:07Z",
+    "part-02.log:6": "2025-07-03T10:00:09Z",
+    "part-02.log:7": "2025-07-03T10:00:10Z",
+    "part-02.log:8": "2025-07-03T10:00:11Z",
+    "part-02.log:9": "2025-07-03T10:00:15Z",
+    "part-02.log:10": "2025-07-03T10:00:18Z",
+    "part-02.log:11": "2025-07-03T10:00:20Z",
+    "part-02.log:12": "2025-07-03T10:00:25Z"
+  },
+  "row_diagnostics": [
+    {
+      "ref": "part-01.log:26",
+      "category": "malformed"
+    }
+  ],
+  "run_diagnostics": [],
+  "local": [
+    {
+      "id": "W-LOGIN",
+      "rule": "W-LOGIN",
+      "key": {
+        "source": "10.0.0.50"
+      },
+      "members": [
+        "part-01.log:3",
+        "part-01.log:4",
+        "part-01.log:5",
+        "part-01.log:6",
+        "part-01.log:7"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:03Z",
+        "2025-07-03T10:00:07Z"
+      ]
+    },
+    {
+      "id": "W-ADMIN",
+      "rule": "W-ADMIN",
+      "key": {
+        "source": "203.0.113.5"
+      },
+      "members": [
+        "part-01.log:9",
+        "part-01.log:10",
+        "part-01.log:11"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:09Z",
+        "2025-07-03T10:00:11Z"
+      ]
+    },
+    {
+      "id": "W-TRAVERSAL",
+      "rule": "W-TRAVERSAL",
+      "key": {
+        "source": "203.0.113.5"
+      },
+      "members": [
+        "part-01.log:12"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:12Z",
+        "2025-07-03T10:00:12Z"
+      ]
+    },
+    {
+      "id": "sql-14",
+      "rule": "W-SQL",
+      "key": {
+        "source": "10.0.0.88"
+      },
+      "members": [
+        "part-01.log:14"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:14Z",
+        "2025-07-03T10:00:14Z"
+      ]
+    },
+    {
+      "id": "sql-16",
+      "rule": "W-SQL",
+      "key": {
+        "source": "10.0.0.88"
+      },
+      "members": [
+        "part-01.log:16"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:16Z",
+        "2025-07-03T10:00:16Z"
+      ]
+    },
+    {
+      "id": "W-PATHS",
+      "rule": "W-PATHS",
+      "key": {
+        "source": "172.16.0.20"
+      },
+      "members": [
+        "part-01.log:18",
+        "part-01.log:19",
+        "part-01.log:20",
+        "part-01.log:21",
+        "part-01.log:22",
+        "part-01.log:23",
+        "part-01.log:24"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:18Z",
+        "2025-07-03T10:00:19Z"
+      ]
+    },
+    {
+      "id": "W-API",
+      "rule": "W-API",
+      "key": {
+        "source": "10.0.0.99",
+        "route": "/api/users"
+      },
+      "members": [
+        "part-01.log:28",
+        "part-01.log:29",
+        "part-01.log:30",
+        "part-01.log:31",
+        "part-01.log:32"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:23Z",
+        "2025-07-03T10:00:24Z"
+      ]
+    },
+    {
+      "id": "A-LOGIN",
+      "rule": "A-LOGIN",
+      "key": {
+        "source": "10.0.0.50",
+        "account": "admin"
+      },
+      "members": [
+        "part-02.log:1",
+        "part-02.log:2",
+        "part-02.log:3",
+        "part-02.log:4",
+        "part-02.log:5"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:03Z",
+        "2025-07-03T10:00:07Z"
+      ]
+    },
+    {
+      "id": "A-USERS",
+      "rule": "A-USERS",
+      "key": {
+        "source": "203.0.113.5"
+      },
+      "members": [
+        "part-02.log:6",
+        "part-02.log:7",
+        "part-02.log:8"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:09Z",
+        "2025-07-03T10:00:11Z"
+      ]
+    },
+    {
+      "id": "A-SUDO",
+      "rule": "A-SUDO",
+      "key": {
+        "actor": "johndoe"
+      },
+      "members": [
+        "part-02.log:9"
+      ],
+      "bounds_utc": [
+        "2025-07-03T10:00:15Z",
+        "2025-07-03T10:00:15Z"
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "rule": "X-LOGIN",
+      "local_pair": [
+        "W-LOGIN",
+        "A-LOGIN"
+      ],
+      "windows": [
+        {
+          "members": [
+            "part-01.log:3",
+            "part-01.log:4",
+            "part-01.log:5",
+            "part-01.log:6",
+            "part-01.log:7",
+            "part-02.log:1",
+            "part-02.log:2",
+            "part-02.log:3",
+            "part-02.log:4",
+            "part-02.log:5"
+          ],
+          "bounds_utc": [
+            "2025-07-03T10:00:03Z",
+            "2025-07-03T10:00:07Z"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "X-PROBE",
+      "local_pair": [
+        "W-ADMIN",
+        "A-USERS"
+      ],
+      "windows": [
+        {
+          "members": [
+            "part-01.log:9",
+            "part-01.log:10",
+            "part-01.log:11",
+            "part-01.log:12",
+            "part-02.log:6",
+            "part-02.log:7",
+            "part-02.log:8"
+          ],
+          "bounds_utc": [
+            "2025-07-03T10:00:09Z",
+            "2025-07-03T10:00:12Z"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncited": [
+    "part-01.log:1",
+    "part-01.log:13",
+    "part-01.log:15",
+    "part-01.log:17",
+    "part-01.log:2",
+    "part-01.log:25",
+    "part-01.log:26",
+    "part-01.log:27",
+    "part-01.log:33",
+    "part-01.log:8",
+    "part-02.log:10",
+    "part-02.log:11",
+    "part-02.log:12"
+  ]
+}
